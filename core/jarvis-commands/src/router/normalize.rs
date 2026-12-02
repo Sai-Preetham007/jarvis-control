@@ -2,10 +2,10 @@
 //! literal payloads (`search … for {query}`, `type {text}`) are cut from the
 //! *original* text, never from the normalised form.
 //!
-//! - Words are separated by Unicode whitespace (ICU / 1.1 rules, `crate::icu`) and
+//! - Words are separated by Unicode whitespace (ICU / 1.1 rules, `jarvis_core::icu`) and
 //!   by punctuation; hyphens and dashes separate words ("log-out" = "log out").
 //! - Each word is NFC-normalised and lowercased with Swift's per-scalar mapping
-//!   (`crate::unicode`), and curly apostrophes become `'`.
+//!   (`jarvis_core::unicode`), and curly apostrophes become `'`.
 //! - An apostrophe *inside* a word is kept ("don't"); one at a word edge is treated
 //!   as a quotation mark. `"` `“` `”` `„` `«` `»` are quotation marks too. Quote
 //!   positions are recorded for the quoted-speech guard.
@@ -13,8 +13,8 @@
 
 use unicode_normalization::UnicodeNormalization;
 
-use crate::icu::is_space;
-use crate::unicode::lowercased;
+use jarvis_core::icu::is_space;
+use jarvis_core::unicode::lowercased;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Token {

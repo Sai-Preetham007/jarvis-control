@@ -792,7 +792,7 @@ fn payload_start(utterance: &str, tokens: &[&Token], payload_at: usize) -> usize
     after
         + utterance[after..]
             .char_indices()
-            .find(|&(_, c)| !(crate::icu::is_space(c) || ":,;—–-".contains(c)))
+            .find(|&(_, c)| !(jarvis_core::icu::is_space(c) || ":,;—–-".contains(c)))
             .map_or(utterance.len() - after, |(i, _)| i)
 }
 

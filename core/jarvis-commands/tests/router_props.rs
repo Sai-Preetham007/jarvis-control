@@ -12,8 +12,8 @@ use std::fs;
 use std::path::PathBuf;
 use std::sync::LazyLock;
 
-use jarvis_core::router::normalize::tokenize;
-use jarvis_core::*;
+use jarvis_commands::router::normalize::tokenize;
+use jarvis_commands::*;
 use proptest::prelude::*;
 use serde_json::Value;
 

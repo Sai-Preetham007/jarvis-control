@@ -13,7 +13,7 @@
 
 use std::io::{self, BufRead};
 
-use jarvis_core::{Router, Routine};
+use jarvis_commands::{Router, Routine};
 
 const DEFAULT_APPS: &str =
     "Visual Studio Code,Chrome,Safari,Spotify,Notion,Slack,Discord,Zoom,Terminal,\

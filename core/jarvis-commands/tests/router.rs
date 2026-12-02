@@ -5,8 +5,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::PathBuf;
 
-use jarvis_core::router::catalogue::{Catalogue, CATALOGUE_V1};
-use jarvis_core::*;
+use jarvis_commands::router::catalogue::{Catalogue, CATALOGUE_V1};
+use jarvis_commands::*;
 use serde_json::Value;
 
 fn fixture(name: &str) -> Value {
@@ -367,7 +367,7 @@ fn confirmation_only_where_the_catalogue_says() {
 /// constants, and the router must agree.
 #[test]
 fn fuzzy_thresholds_hold_on_both_sides() {
-    use jarvis_core::router::{AMBIGUITY_MARGIN, FUZZY_MIN_SCORE};
+    use jarvis_commands::router::{AMBIGUITY_MARGIN, FUZZY_MIN_SCORE};
     // Single-word names without catalogue aliases, including near-twins.
     let apps: Vec<String> = [
         "Spotify", "Figma", "Sigma", "Notion", "Motion", "Slack", "Stack", "Linear", "Lineal",

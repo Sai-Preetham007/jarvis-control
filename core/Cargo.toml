@@ -2,7 +2,7 @@
 resolver = "2"
 # jarvis-ffi (the UniFFI wrapper for the Mac app) is added at the integration step,
 # using spikes/uniffi-swift/FINDINGS.md; it isn't needed to port or verify the logic.
-members = ["jarvis-core"]
+members = ["jarvis-commands"]
 
 [workspace.package]
 edition = "2021"
