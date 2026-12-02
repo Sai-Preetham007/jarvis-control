@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Everything you can say to Jarvis Control on your Mac: open apps, search, play videos and music, control the volume and more.">
+<meta name="theme-color" content="#0E0D24">
+<link rel="canonical" href="https://sai-preetham007.github.io/jarvis-control/commands.html">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<style>html{-webkit-text-size-adjust:100%} body{margin:0} [hidden]{display:none!important}</style>
+<title>Voice commands · Jarvis Control</title>
+<!-- Fonts are stored with the site (scripts/build-site.py fills this in): no third-party font server. -->
+<script>document.documentElement.classList.add("js");</script>
+<style>
+@font-face { font-family: "Familjen Grotesk"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/familjen-grotesk-600.woff2) format("woff2"); }
+@font-face { font-family: "Familjen Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/familjen-grotesk-700.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/instrument-sans-400.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/instrument-sans-500.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/instrument-sans-600.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-mono-400.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/ibm-plex-mono-500.woff2) format("woff2"); }
+/* Palette: a lavender night: deep blue-violet ground, lavender glow,
+   blue-violet, silver mist and a touch of rose.
+   Layout: a wide 1320px canvas. The sides are never bare: a fixed backdrop of slow aurora light
+   and a dot field fades in toward the edges. Depth comes from real 3D transforms (the hero window,
+   floating chips, the grid floor, the screenshot fan) and glossy, lit surfaces.
+   Everything animates on transform/opacity only, and all motion stops under reduced motion. */
+:root {
+  --night: #0E0D24;        /* page ground, from the icon */
+  --deep: #1A1838;         /* raised surfaces */
+  --line: #33316A;         /* hairlines */
+  --ink: #F3F0FF;          /* primary text, faintly blue */
+  --muted: #B6B2DC;        /* secondary text */
+  --lilac: #B68FF6;         /* the accent: live words, the cursor (the wallpaper's lavender) */
+  --iris: #8C86FF;       /* second accent: blue-violet */
+  --warn: #F08DB4;         /* "someone else" in the voice scale: rose */
+  --glass: linear-gradient(160deg, rgba(46, 40, 104, 0.55), rgba(26, 24, 58, 0.62));
+  --edge: rgba(255, 255, 255, 0.09);
+  --shine: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Instrument Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --step-0: 1rem; --step-1: 1.2rem; --step-3: clamp(2.1rem, 4.2vw, 3.4rem); --step-4: clamp(3rem, 7vw, 6.2rem);
+  --gutter: clamp(16px, 4vw, 56px);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { background: var(--night); color: var(--ink); font: 400 var(--step-0)/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--night); }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; margin: 0; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1.25; }
+p { margin: 0; }
+figure { margin: 0; }
+.wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+section { padding-block: clamp(4.5rem, 10vw, 8rem); position: relative; }
+.eyebrow { font: 500 0.78rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--lilac); }
+.lede { color: var(--muted); font-size: var(--step-1); max-width: 60ch; }
+.grad { background: linear-gradient(100deg, var(--lilac) 10%, var(--iris) 75%, #C8D3F0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.caret { display: inline-block; width: 0.08em; height: 0.88em; background: var(--lilac); border-radius: 99px; vertical-align: -0.07em; margin-left: 0.06em; box-shadow: 0 0 18px var(--lilac); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; border-radius: 6px; }
+.ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Backdrop: aurora light + an edge-weighted dot field, fixed behind everything */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: radial-gradient(120% 70% at 50% -10%, #1D1A48 0%, var(--night) 62%); }
+.blob { position: absolute; width: 64vmax; height: 64vmax; border-radius: 50%; will-change: transform; }
+.b1 { top: -30vmax; right: -18vmax; background: radial-gradient(closest-side, rgba(182, 143, 246, 0.20), transparent); animation: drift1 26s ease-in-out infinite alternate; }
+.b2 { top: 25vh; left: -30vmax; background: radial-gradient(closest-side, rgba(140, 134, 255, 0.20), transparent); animation: drift2 32s ease-in-out infinite alternate; }
+.b3 { bottom: -36vmax; right: 5vw; background: radial-gradient(closest-side, rgba(138, 152, 175, 0.14), transparent); animation: drift3 38s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(-10vmax, 12vmax) scale(1.12); } }
+@keyframes drift2 { to { transform: translate(12vmax, -8vmax) scale(1.08); } }
+@keyframes drift3 { to { transform: translate(-14vmax, -6vmax) scale(1.15); } }
+.dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(187, 183, 230, 0.20) 1px, transparent 1.5px); background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 55% 75% at 50% 45%, transparent 40%, #000 100%); mask-image: radial-gradient(ellipse 55% 75% at 50% 45%, transparent 40%, #000 100%); }
+
+/* Buttons: glossy, lit from above, with a light sweep on hover */
+.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.8rem 1.35rem; border-radius: 999px; font: 600 1rem/1 var(--body); text-decoration: none; cursor: pointer; border: 0; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.btn .ico { width: 18px; height: 18px; stroke-width: 2.4; }
+.btn-primary { color: var(--night); background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%), linear-gradient(90deg, var(--lilac), var(--iris));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(18, 15, 44, 0.18), 0 12px 32px -10px rgba(182, 143, 246, 0.75); }
+.btn-primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%); translate: -130% 0; transition: translate .8s var(--ease); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(18, 15, 44, 0.18), 0 18px 40px -10px rgba(182, 143, 246, 0.9); }
+.btn-primary:hover::after { translate: 130% 0; }
+.btn-ghost { color: var(--ink); background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), var(--shine); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
+.btn-lg { padding: 1rem 1.6rem; font-size: 1.05rem; }
+.checkout-note { font-size: 0.85rem; color: var(--muted); min-height: 1.3em; }
+
+/* Nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(14, 13, 36, 0.7); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.nav .wrap { display: flex; align-items: center; gap: 1.5rem; padding-block: 0.8rem; }
+.brand { display: flex; align-items: center; gap: 0.6rem; font: 700 1.2rem/1 var(--display); text-decoration: none; }
+.brand img { width: 30px; height: 30px; filter: drop-shadow(0 4px 10px rgba(182, 143, 246, 0.35)); }
+.nav-links { display: flex; gap: 1.6rem; margin-left: auto; font-size: 0.95rem; color: var(--muted); }
+.nav-links a { text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav .btn { padding: 0.6rem 1.05rem; font-size: 0.9rem; }
+@media (max-width: 760px) { .nav-links { display: none; } .nav .btn { margin-left: auto; } }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; padding-block: clamp(3rem, 7vw, 6rem) clamp(5rem, 10vw, 8.5rem); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; position: relative; z-index: 1; }
+@media (max-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+.hero h1 { font-size: var(--step-4); letter-spacing: -0.04em; line-height: 0.98; }
+.hero-copy { display: grid; gap: 1.5rem; justify-items: start; }
+.hero-copy > * { animation: rise .9s var(--ease) both; }
+.hero-copy > :nth-child(2) { animation-delay: .08s; } .hero-copy > :nth-child(3) { animation-delay: .16s; }
+.hero-copy > :nth-child(4) { animation-delay: .24s; } .hero-copy > :nth-child(5) { animation-delay: .32s; }
+@keyframes rise { from { opacity: 0; translate: 0 22px; } }
+.badge { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.42rem 0.85rem 0.42rem 0.6rem; border-radius: 999px; background: rgba(182, 143, 246, 0.08); box-shadow: inset 0 0 0 1px rgba(182, 143, 246, 0.28); font: 500 0.78rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lilac); }
+.badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--lilac); box-shadow: 0 0 0 0 rgba(182, 143, 246, 0.6); animation: ping 2s ease-out infinite; }
+@keyframes ping { 70%, 100% { box-shadow: 0 0 0 9px rgba(182, 143, 246, 0); } }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
+.req { font: 400 0.82rem/1.5 var(--mono); color: var(--muted); }
+
+/* The glowing grid floor the hero stands on (only transform is animated) */
+.floor { position: absolute; left: -30%; right: -30%; bottom: 0; height: 58%; perspective: 520px; pointer-events: none; z-index: 0;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.6) 35%, transparent 85%); mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.6) 35%, transparent 85%); }
+.floor-grid { position: absolute; left: 0; right: 0; bottom: 0; height: 220%; transform-origin: 50% 100%; transform: rotateX(72deg);
+  background-image: linear-gradient(rgba(182, 143, 246, 0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(140, 134, 255, 0.20) 1px, transparent 1px); background-size: 64px 64px; animation: floor 5s linear infinite; }
+@keyframes floor { to { transform: rotateX(72deg) translateY(64px); } }
+
+/* 3D stage: the demo window and its floating chips tilt together toward the pointer */
+.stage { position: relative; perspective: 1700px; animation: rise 1.1s .15s var(--ease) both; }
+.stage::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -14%; height: 30%; background: radial-gradient(closest-side, rgba(182, 143, 246, 0.35), transparent); pointer-events: none; z-index: -1; }
+.scene { --base-rx: 6deg; --base-ry: -13deg; position: relative; transform-style: preserve-3d; transform: rotateX(calc(var(--base-rx) + var(--rx, 0deg))) rotateY(calc(var(--base-ry) + var(--ry, 0deg))); transition: transform .6s var(--ease); }
+@media (max-width: 960px) { .scene { --base-rx: 4deg; --base-ry: -5deg; } }
+
+.demo { position: relative; border-radius: 20px; overflow: hidden; min-width: 0; background: linear-gradient(180deg, rgba(38, 33, 92, 0.96), rgba(17, 15, 46, 0.98));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 60px 110px -40px rgba(0, 0, 0, 0.9), 0 40px 140px -50px rgba(182, 143, 246, 0.55); }
+.demo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(118deg, rgba(255, 255, 255, 0.08), transparent 32%); pointer-events: none; }
+.demo-bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.8rem 1rem; background: rgba(255, 255, 255, 0.025); border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.demo-bar i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.25); }
+.demo-bar i:nth-child(1) { background: #FF5F57; } .demo-bar i:nth-child(2) { background: #FEBC2E; } .demo-bar i:nth-child(3) { background: #28C840; }
+.demo-bar span { margin-left: 0.6rem; font: 500 0.8rem/1 var(--mono); color: var(--muted); }
+.demo-body { padding: 1.5rem 1.4rem 1.2rem; display: grid; gap: 1rem; }
+.msg-meta { font-size: 0.8rem; color: var(--muted); }
+.msg { font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.55; min-height: 6.3em; overflow-wrap: anywhere; }
+.msg .vol { color: var(--muted); background: rgba(140, 134, 255, 0.2); border-radius: 4px; padding: 0 2px; }
+.pill { display: flex; align-items: center; gap: 0.8rem; background: rgba(14, 13, 36, 0.85); border-radius: 999px; padding: 0.45rem 1rem 0.45rem 0.5rem;
+  box-shadow: inset 0 0 0 1px rgba(182, 143, 246, 0.45), 0 0 28px -8px var(--lilac), 0 10px 24px -12px rgba(0, 0, 0, 0.8); }
+.bars { display: flex; align-items: center; gap: 3px; height: 22px; width: 34px; justify-content: center; }
+.bars b { width: 3.5px; border-radius: 9px; background: linear-gradient(var(--lilac), var(--iris)); height: 6px; transition: height .09s ease-out; }
+.pill-text { font-size: 0.88rem; color: var(--muted); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill-hint { font: 400 0.72rem/1 var(--mono); color: var(--muted); opacity: 0.8; white-space: nowrap; }
+@media (max-width: 480px) { .pill-hint { display: none; } }
+.demo-caption { font: 400 0.78rem/1.5 var(--mono); color: var(--muted); padding: 0 1.4rem 1.25rem; }
+.demo-caption em { font-style: normal; color: var(--ink); background: rgba(140, 134, 255, 0.2); border-radius: 4px; padding: 0 3px; }
+
+/* Floating chips, held in front of the window in 3D space */
+.chip { position: absolute; z-index: 2; transform: translateZ(90px); }
+.chip > div { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.9rem 0.6rem 0.6rem; border-radius: 16px; white-space: nowrap; font: 600 0.84rem/1.2 var(--body);
+  background: linear-gradient(180deg, rgba(50, 44, 118, 0.97), rgba(22, 19, 60, 0.97)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 24px 44px -14px rgba(0, 0, 0, 0.85);
+  animation: bob 6s ease-in-out infinite; }
+.chip small { display: block; margin-top: 2px; font: 400 0.7rem/1.2 var(--mono); color: var(--muted); }
+.chip kbd { font-size: 0.8rem; }
+.c1 { top: -7%; left: -8%; } .c2 { bottom: -5%; left: -9%; } .c3 { top: 24%; right: -8%; }
+.c2 > div { animation-delay: -2s; } .c3 > div { animation-delay: -4s; }
+@keyframes bob { 50% { translate: 0 -10px; } }
+@media (max-width: 1200px) { .c1 { left: -3%; } .c2 { left: -4%; } .c3 { right: -3%; } }
+@media (max-width: 600px) { .c3 { display: none; } .chip { transform: translateZ(50px) scale(0.86); } .c1 { top: -9%; left: -1%; } .c2 { left: auto; right: -1%; bottom: -13%; } }
+
+/* Glossy 3D icon tiles */
+.icon3d { --s: 56px; width: var(--s); height: var(--s); flex: none; border-radius: calc(var(--s) * 0.3); display: grid; place-items: center; color: #1A1036;
+  background: linear-gradient(145deg, #D6C2FF, #8E6CF2);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -6px 12px rgba(44, 18, 104, 0.45), 0 14px 30px -10px rgba(182, 143, 246, 0.65); }
+.icon3d .ico { width: calc(var(--s) * 0.46); height: calc(var(--s) * 0.46); stroke-width: 2.2; }
+.icon3d.sm { --s: 42px; } .icon3d.xs { --s: 30px; }
+
+/* Cards: glass, lit edge, lift and tilt on hover, a spotlight that follows the pointer */
+.card { position: relative; border-radius: 24px; padding: clamp(1.4rem, 2.5vw, 2rem); background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--edge), var(--shine), 0 30px 60px -32px rgba(0, 0, 0, 0.8);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition: transform .4s var(--ease), box-shadow .3s; }
+.card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(182, 143, 246, 0.13), transparent 45%); }
+/* .tilt is the hover target and never moves, so lifting the card can't pull it out from under the pointer.
+   It also carries the scroll reveal, keeping that transition apart from the card's own. */
+.tilt { display: grid; }
+.tilt > .card { height: 100%; }
+.tilt:hover > .card { --lift: -6px; box-shadow: inset 0 0 0 1px rgba(182, 143, 246, 0.32), var(--shine), 0 40px 70px -30px rgba(0, 0, 0, 0.85), 0 20px 60px -40px rgba(182, 143, 246, 0.6); }
+.tilt:hover > .card::after { opacity: 1; }
+
+/* Scroll reveal (only when JS runs, so content is never hidden without it) */
+.reveal { transition: opacity .9s var(--ease) var(--d, 0s), translate .9s var(--ease) var(--d, 0s); }
+.js .reveal { opacity: 0; translate: 0 30px; }
+.js .reveal.in { opacity: 1; translate: 0 0; }
+@media print { .js .reveal { opacity: 1; translate: none; } }
+
+/* Section headers */
+.head { display: grid; gap: 1rem; margin-bottom: clamp(2.2rem, 4.5vw, 3.5rem); }
+.head.center { text-align: center; justify-items: center; max-width: 860px; margin-inline: auto; }
+.head.center .lede { margin-inline: auto; }
+
+/* Ways to start */
+.ways-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.6rem); }
+@media (max-width: 900px) { .ways-grid { grid-template-columns: minmax(0, 1fr); } }
+.way { display: grid; gap: 0.7rem; align-content: start; }
+.way .icon3d { margin-bottom: 0.6rem; }
+.way .say { font: 600 1.4rem/1.3 var(--display); letter-spacing: -0.01em; }
+.way p { color: var(--muted); }
+kbd { font: 600 0.85rem/1 var(--body); color: var(--ink); background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)); border: 1px solid rgba(255, 255, 255, 0.22); border-bottom-width: 3px; border-radius: 8px; padding: 0.28rem 0.55rem; white-space: nowrap; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.6); }
+
+/* Only your voice */
+.voice-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+@media (max-width: 960px) { .voice-grid { grid-template-columns: minmax(0, 1fr); } }
+.voice-points { display: grid; gap: 1.3rem; }
+.voice-points > div { display: flex; gap: 1rem; align-items: flex-start; }
+.voice-points p { color: var(--muted); margin-top: 0.2rem; }
+.voice-visual { position: relative; }
+.voice-visual::before { content: ""; position: absolute; left: 50%; top: 50%; width: 140%; aspect-ratio: 1; translate: -50% -50%; z-index: -1; pointer-events: none; border-radius: 50%;
+  background: repeating-radial-gradient(circle, rgba(182, 143, 246, 0.10) 0 1px, transparent 1px 46px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent); mask-image: radial-gradient(closest-side, #000 30%, transparent); animation: pulse 7s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.06); opacity: 0.7; } }
+.scale { display: grid; gap: 1.2rem; min-width: 0; padding: 1.8rem 1.6rem 1.5rem; }
+.scale-title { font: 500 0.8rem/1.4 var(--mono); color: var(--muted); letter-spacing: 0.04em; }
+.track { position: relative; height: 160px; margin-inline: 0.5rem; }
+.axis { position: absolute; left: 0; right: 0; bottom: 28px; height: 2px; background: linear-gradient(90deg, var(--line), #4A4590); border-radius: 2px; }
+.tick { position: absolute; bottom: 0; transform: translateX(-50%); font: 400 0.72rem/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.tick::before { content: ""; position: absolute; left: 50%; bottom: 18px; width: 1px; height: 8px; background: var(--line); }
+.band { position: absolute; bottom: 34px; height: 44px; border-radius: 10px; background: linear-gradient(180deg, rgba(240, 141, 180, 0.32), rgba(240, 141, 180, 0.14)); box-shadow: inset 0 0 0 1px rgba(240, 141, 180, 0.55), 0 10px 24px -10px rgba(240, 141, 180, 0.5); }
+.band > span, .you span, .threshold span { position: absolute; white-space: nowrap; font: 500 0.75rem/1.2 var(--mono); }
+.band > span { bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); color: var(--warn); }
+@media (max-width: 600px) { .band > span { left: -4px; transform: none; white-space: normal; width: 7.6em; line-height: 1.3; } }
+.you { position: absolute; bottom: 34px; width: 16px; height: 84px; transform: translateX(-50%); border-radius: 99px; background: linear-gradient(180deg, #EDE4FF, var(--lilac) 40%, #7A5AD8); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 24px var(--lilac), 0 0 60px -10px var(--lilac); }
+.you span { bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); color: var(--lilac); }
+.threshold { position: absolute; bottom: 30px; top: 0; width: 0; border-left: 2px dashed var(--muted); }
+.threshold span { top: 0; left: 8px; color: var(--muted); }
+.scale-note { font-size: 0.85rem; color: var(--muted); }
+
+/* Apps: two endless rows that run the full width of the screen */
+.marquee { display: grid; gap: 0.9rem; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.mq-row { display: flex; gap: 0.9rem; width: max-content; animation: slide 46s linear infinite; }
+.mq-row.rev { animation-direction: reverse; animation-duration: 52s; }
+.marquee:hover .mq-row, .marquee:focus-within .mq-row, .marquee.paused .mq-row { animation-play-state: paused; }
+.mq-bar { display: flex; justify-content: center; margin-top: 1.2rem; }
+.mq-toggle { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.85rem; border: 0; border-radius: 999px; cursor: pointer; font: 500 0.78rem/1 var(--mono); color: var(--muted); background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.mq-toggle:hover { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+.mq-toggle .ico { width: 14px; height: 14px; }
+@keyframes slide { to { transform: translateX(calc(-50% - 0.45rem)); } }
+.app { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.55rem 1.1rem 0.55rem 0.55rem; border-radius: 999px; font-size: 1rem; white-space: nowrap; background: var(--glass); box-shadow: inset 0 0 0 1px var(--edge), var(--shine); }
+.app i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 700 0.8rem/1 var(--display); font-style: normal; color: #1A1036;
+  background: linear-gradient(145deg, #D6C2FF, #8E6CF2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -3px 6px rgba(44, 18, 104, 0.4); }
+.app:nth-child(3n+2) i { background: linear-gradient(145deg, #A9A6FF, #5E58D8); color: #fff; }
+.app:nth-child(3n) i { background: linear-gradient(145deg, #F5B3CF, #B565A0); }
+
+/* Screens: a 3D fan that straightens when you point at a screen */
+/* Each image carries its own perspective(), so the fan doesn't depend on preserve-3d,
+   which browsers flatten while the figure is fading in. */
+.screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.2rem); }
+@media (max-width: 900px) { .screens { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; } }
+.screens figure { display: grid; gap: 0.9rem; min-width: 0; }
+.screens img { width: 100%; height: auto; border-radius: 16px; transition: transform .7s var(--ease), box-shadow .5s;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10), 0 40px 70px -35px #000, 0 20px 80px -40px rgba(182, 143, 246, 0.5); }
+@media (min-width: 901px) {
+  .screens figure:nth-child(1) img { transform: perspective(1600px) rotateY(18deg) translateZ(-30px); transform-origin: right center; }
+  .screens figure:nth-child(2) img { transform: perspective(1600px) translateZ(30px); }
+  .screens figure:nth-child(3) img { transform: perspective(1600px) rotateY(-18deg) translateZ(-30px); transform-origin: left center; }
+  .screens figure:hover img { transform: perspective(1600px) rotateY(0deg) translateZ(60px); box-shadow: 0 0 0 1px rgba(182, 143, 246, 0.4), 0 50px 80px -35px #000, 0 30px 100px -40px rgba(182, 143, 246, 0.75); }
+}
+.screens figcaption { font-size: 0.95rem; color: var(--muted); text-align: center; }
+.screens figcaption b { color: var(--ink); font-weight: 600; }
+
+/* Privacy */
+.band-glass { background: linear-gradient(180deg, rgba(26, 24, 58, 0.25), rgba(26, 24, 58, 0.7) 50%, rgba(26, 24, 58, 0.25)); }
+.band-glass::before, .band-glass::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(182, 143, 246, 0.45), rgba(140, 134, 255, 0.45), transparent); }
+.band-glass::before { top: 0; } .band-glass::after { bottom: 0; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+@media (max-width: 960px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .facts { grid-template-columns: minmax(0, 1fr); } }
+.fact { display: grid; gap: 0.6rem; align-content: start; }
+.fact .big { font: 700 clamp(2.6rem, 4.5vw, 3.6rem)/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.fact p { color: var(--muted); font-size: 0.95rem; }
+
+/* Pricing: a lit card with a slowly circling gradient edge */
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.price-card { position: relative; isolation: isolate; border-radius: 30px; padding: clamp(1.8rem, 4.5vw, 3.4rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center;
+  background: radial-gradient(80% 120% at 0% 0%, rgba(182, 143, 246, 0.14), transparent 60%), linear-gradient(160deg, rgba(62, 44, 130, 0.75), rgba(17, 15, 46, 0.92));
+  box-shadow: var(--shine), 0 50px 100px -40px rgba(0, 0, 0, 0.9), 0 30px 120px -50px rgba(140, 134, 255, 0.6); }
+.price-card::before { content: ""; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--a), var(--lilac), var(--iris), rgba(140, 134, 255, 0.1) 35%, rgba(182, 143, 246, 0.1) 65%, var(--lilac));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 8s linear infinite; }
+@keyframes spin { to { --a: 360deg; } }
+@media (max-width: 860px) { .price-card { grid-template-columns: minmax(0, 1fr); } }
+.price-main { display: grid; gap: 1.1rem; justify-items: start; }
+.logo-stage { --s: 200px; position: relative; display: grid; justify-items: center; gap: 0.9rem; width: calc(var(--s) + 32px); padding-top: 14px; }
+.logo-stage::before, .logo-stage::after { content: ""; position: absolute; top: 14px; left: 50%; width: var(--s); height: var(--s); margin-left: calc(var(--s) / -2); border-radius: 30%; border: 1.5px solid var(--lilac); opacity: 0; pointer-events: none; animation: ring 3.2s ease-out infinite; }
+.logo-stage::after { animation-delay: 1.6s; }
+.logo-stage.in-hero { --s: 150px; justify-items: start; width: auto; padding: 14px 0 0 16px; }
+.logo-stage.in-hero::before, .logo-stage.in-hero::after { left: calc(var(--s) / 2 + 16px); }
+.hero-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+.hero-tags { display: grid; gap: 0.9rem; justify-items: start; }
+@media (max-width: 520px) { .logo-stage.in-hero { --s: 112px; } .hero-brand { gap: 1rem 1.4rem; } }
+@keyframes ring { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(1.5); opacity: 0; } }
+.price-icon { position: relative; display: block; width: var(--s); height: var(--s); object-fit: cover; animation: bob 6s ease-in-out infinite; }
+/* Soft lavender glow behind the tile: a gradient, not a filter, so nothing gets clipped to a box. */
+.logo-glow { position: absolute; top: 14px; left: 50%; width: var(--s); height: var(--s); margin-left: calc(var(--s) / -2); pointer-events: none;
+  background: radial-gradient(closest-side, rgba(182, 143, 246, 0.45), rgba(140, 134, 255, 0.18) 60%, transparent); transform: translateY(14%) scale(1.35); }
+.logo-stage.in-hero .logo-glow { left: calc(var(--s) / 2 + 16px); }
+.listening { display: inline-flex; align-items: center; gap: 0.7rem; font: 500 0.78rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--lilac); }
+.listening i { display: flex; align-items: center; gap: 3px; height: 18px; }
+.listening b { width: 3px; height: 100%; border-radius: 2px; background: linear-gradient(var(--lilac), var(--iris)); transform-origin: center; animation: eq 1.1s ease-in-out infinite; }
+.listening b:nth-child(2) { animation-delay: -0.2s; } .listening b:nth-child(3) { animation-delay: -0.45s; } .listening b:nth-child(4) { animation-delay: -0.7s; } .listening b:nth-child(5) { animation-delay: -0.9s; }
+@keyframes eq { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+.price { font: 700 clamp(3.4rem, 9vw, 5.6rem)/0.95 var(--display); letter-spacing: -0.04em; }
+.price small { font: 500 1rem/1 var(--body); color: var(--muted); letter-spacing: 0; margin-left: 0.5rem; -webkit-text-fill-color: var(--muted); }
+.includes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+.includes li { display: flex; gap: 0.8rem; align-items: center; font-size: 1.02rem; }
+.includes .icon3d { --s: 28px; border-radius: 50%; }
+.includes .icon3d .ico { stroke-width: 3; }
+
+/* FAQ: heading on the left, questions on the right */
+.faq-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+@media (max-width: 900px) { .faq-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 901px) { .faq-grid .head { position: sticky; top: 110px; } }
+.faq { display: grid; gap: 0.75rem; }
+.faq details { border-radius: 18px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--edge), var(--shine); transition: box-shadow .3s; }
+.faq details:hover, .faq details[open] { box-shadow: inset 0 0 0 1px rgba(182, 143, 246, 0.3), var(--shine), 0 20px 50px -30px rgba(182, 143, 246, 0.5); }
+.faq summary { cursor: pointer; padding: 1.15rem 1.35rem; font: 600 1.08rem/1.4 var(--display); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--lilac); font: 500 1.1rem/1 var(--mono); background: rgba(182, 143, 246, 0.1); box-shadow: inset 0 0 0 1px rgba(182, 143, 246, 0.3); transition: transform .3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 1.35rem 1.2rem; color: var(--muted); }
+
+/* Footer */
+footer { position: relative; padding-block: 2.5rem; color: var(--muted); font-size: 0.85rem; }
+footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(182, 143, 246, 0.4), rgba(140, 134, 255, 0.4), transparent); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; translate: none; }
+  .marquee { -webkit-mask-image: none; mask-image: none; padding-inline: var(--gutter); }
+  .mq-row { flex-wrap: wrap; width: auto; justify-content: center; }
+  .mq-row [aria-hidden] { display: none; }
+  .mq-bar { display: none; }
+}
+</style>
+<style>
+.doc-hero { padding-block: clamp(6.5rem, 11vw, 9rem) 1rem; }
+.doc-hero h1 { font-size: var(--step-3); }
+.doc-hero .lede { margin-top: 1rem; }
+.doc-meta { margin-top: .8rem; font: 500 0.78rem/1 var(--mono); letter-spacing: 0.08em; color: var(--muted); }
+.doc-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: 1.5rem clamp(4rem, 8vw, 7rem); align-items: start; }
+.doc-side { position: sticky; top: 5.5rem; max-height: calc(100vh - 7rem); overflow: auto; padding-right: .5rem; }
+.doc-search { width: 100%; padding: .7rem .9rem; border-radius: 12px; border: 1px solid var(--edge); background: rgba(255,255,255,.06); color: var(--ink); font: inherit; margin-bottom: 1rem; }
+.doc-search::placeholder { color: var(--muted); }
+.doc-side h4 { margin: 1.1rem 0 .35rem; font: 500 .72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--lilac); }
+.doc-side a { display: block; text-decoration: none; padding: .45rem .7rem; border-radius: 10px; color: var(--muted); font-size: .95rem; }
+.doc-side a:hover { color: var(--ink); background: rgba(255,255,255,.05); }
+.doc-side a.on { color: var(--ink); background: rgba(182,143,246,.16); box-shadow: inset 2px 0 0 var(--lilac); }
+.doc-main h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 1.1rem; }
+.doc-sec[hidden], #home[hidden], .doc-main [hidden] { display: none !important; }
+.doc-card { background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--shine); border-radius: 18px; padding: clamp(1rem, 2.4vw, 1.6rem); }
+.doc-card table { width: 100%; border-collapse: collapse; }
+.doc-card th { text-align: left; font: 500 0.72rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--lilac); padding: .4rem .8rem .8rem 0; }
+.doc-card td { padding: .75rem .8rem .75rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+.doc-card td:first-child { color: var(--ink); font-weight: 500; width: 52%; }
+.doc-card td:last-child { color: var(--muted); }
+.doc-note { margin-top: 1rem; color: var(--muted); font-size: .98rem; max-width: 72ch; }
+.doc-list { margin: 0; padding-left: 1.2rem; display: grid; gap: .7rem; }
+.doc-list li::marker { color: var(--lilac); }
+.doc-quote { margin: 0 0 .8rem; padding: .9rem 1.1rem; border-left: 3px solid var(--lilac); background: rgba(255,255,255,.04); border-radius: 0 12px 12px 0; font-size: 1.05rem; }
+.doc-sec + .doc-sec { margin-top: 2.5rem; }
+.news { display: grid; gap: .6rem; margin-bottom: 2rem; }
+.news a { display: flex; gap: .8rem; align-items: baseline; text-decoration: none; padding: .8rem 1rem; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--edge); }
+.news a:hover { border-color: var(--lilac); }
+.news b { font: 500 .72rem/1 var(--mono); letter-spacing: .1em; color: var(--lilac); white-space: nowrap; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+.tiles a { text-decoration: none; }
+.tiles .doc-card h3 { margin-bottom: .4rem; }
+.tiles .doc-card p { color: var(--muted); font-size: .95rem; }
+.tiles .doc-card:hover { border-color: var(--lilac); }
+.doc-empty { color: var(--muted); padding: 1rem 0; }
+@media (max-width: 900px) {
+  .doc-layout { grid-template-columns: 1fr; }
+  .doc-side { position: static; max-height: none; }
+}
+@media (max-width: 720px) {
+  .doc-card thead { display: none; }
+  .doc-card tr, .doc-card td { display: block; width: 100% !important; }
+  .doc-card td { padding: .2rem 0; border: 0; }
+  .doc-card tr { padding: .75rem 0; border-top: 1px solid var(--line); }
+}
+</style></head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+<a class="brand" href="index.html"><img src="img/icon-64.png" alt="" width="30" height="30">Jarvis Control</a>
+<div class="nav-links"><a href="https://sai-preetham007.github.io/jarvis-dictate/">Jarvis Dictate</a><a href="index.html">Overview</a><a href="commands.html">Voice commands</a><a href="index.html#faq">FAQ</a></div>
+<a class="btn btn-primary" href="index.html#download">Download</a></div></nav>
+<div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="dots"></i></div>
+<main>
+<header class="doc-hero"><div class="wrap">
+<span class="eyebrow">Guide</span>
+<h1>Voice commands</h1>
+<p class="lede">Say “Hey Jarvis”, then say what you want. Jarvis opens apps, searches the web, plays your videos and music, controls the volume and more, and it answers only to your voice. Everything is processed on your Mac.</p>
+<p class="doc-meta">GUIDE VERSION 1.0 · JARVIS CONTROL</p>
+</div></header>
+<div class="wrap doc-layout">
+<aside class="doc-side" aria-label="Topics"><input id="docSearch" class="doc-search" type="search" placeholder="Search commands…" aria-label="Search commands"><a href="#" data-sec="home" class="on">Home</a><h4>Getting started</h4><a href="#start" data-sec="start">Get started in 3 steps</a><a href="#ways" data-sec="ways">Three ways to talk to Jarvis</a><h4>Control your Mac</h4><a href="#apps" data-sec="apps">Apps</a><a href="#folders" data-sec="folders">Folders and typing</a><a href="#power" data-sec="power">Computer power (always asks first)</a><h4>Web &amp; media</h4><a href="#browser" data-sec="browser">Browser tabs and windows</a><a href="#search" data-sec="search">Search and websites</a><a href="#play" data-sec="play">Play videos you can see</a><a href="#sound" data-sec="sound">Music and sound</a><h4>Smarter commands</h4><a href="#chain" data-sec="chain">Chain commands in one sentence</a><a href="#pause" data-sec="pause">Pause Jarvis</a><h4>Safety &amp; help</h4><a href="#safe" data-sec="safe">Built to be safe</a><a href="#tips" data-sec="tips">Tips for best results</a><a href="#settings" data-sec="settings">Settings you can change</a><a href="#limits" data-sec="limits">What Jarvis can't do yet</a></aside>
+<div class="doc-main">
+<div id="home"><h2>What's new</h2><div class="news"><a href="#play"><b>DEC 2026</b><span>Play a video by its title or its number: “play video 2”</span></a><a href="#sound"><b>DEC 2026</b><span>Music and volume in everyday words, plus mute and unmute</span></a><a href="#pause"><b>DEC 2026</b><span>Pause Jarvis with a double-tap of Right ⌥ or with your voice</span></a><a href="#chain"><b>DEC 2026</b><span>Chain several commands in one sentence</span></a><a href="#apps"><b>DEC 2026</b><span>Open apps by name, including web apps installed from your browser</span></a></div><h2>Browse by topic</h2><div class="tiles"><a href="#start"><div class="doc-card"><h3>Getting started</h3><p>Set up in a minute and learn the three ways to talk to Jarvis.</p></div></a><a href="#apps"><div class="doc-card"><h3>Control your Mac</h3><p>Open and quit apps, open folders, type, restart or shut down.</p></div></a><a href="#browser"><div class="doc-card"><h3>Web &amp; media</h3><p>Tabs, searches, websites, videos, music and volume.</p></div></a><a href="#chain"><div class="doc-card"><h3>Smarter commands</h3><p>Chain commands in one sentence, and pause Jarvis when you need quiet.</p></div></a><a href="#safe"><div class="doc-card"><h3>Safety &amp; help</h3><p>How Jarvis keeps you safe, tips, settings and current limits.</p></div></a></div></div>
+<section class="doc-sec" id="start"><h2>Get started in 3 steps</h2><div class="doc-card"><ol class="doc-list"><li>Allow the permissions when Jarvis asks: Microphone, Speech Recognition, Accessibility and, for clicking things you can see, Screen &amp; System Audio Recording.</li><li>Turn on “Always listen for Hey Jarvis” in the Jarvis menu bar icon → Settings → Voice.</li><li>Record your voice (Settings → Voice → Set Up My Voice…) so Jarvis responds only to you. Then say: “Hey Jarvis, open Safari.”</li></ol></div></section><section class="doc-sec" id="ways"><h2>Three ways to talk to Jarvis</h2><div class="doc-card"><table><thead><tr><th>You do this</th><th>Jarvis does this</th></tr></thead><tbody><tr><td>Say “Hey Jarvis” + a command</td><td>Runs the command, hands-free</td></tr><tr><td>Hold ⇧ Shift + Right ⌥ Option and speak</td><td>Runs the command</td></tr><tr><td>Hold Right ⌥ Option and speak</td><td>Dictation: types what you say wherever your cursor is</td></tr></tbody></table></div><p class="doc-note">Keep talking: after a command, Jarvis keeps listening for 2 minutes (you can change this in Settings), so you can give the next command without saying “Hey Jarvis” again. Each new command restarts the countdown.</p></section><section class="doc-sec" id="apps"><h2>Apps</h2><div class="doc-card"><table><thead><tr><th>Say</th><th>What happens</th></tr></thead><tbody><tr><td>“Open Safari” · “Launch Notes” · “Start Spotify”</td><td>Opens the app</td></tr><tr><td>“Open YouTube app”</td><td>Opens the app (web apps installed from your browser count too)</td></tr><tr><td>“Switch to Brave” · “Go to Brave”</td><td>Brings the app to the front</td></tr><tr><td>“Quit Safari”</td><td>Asks you to confirm, then quits</td></tr></tbody></table></div><p class="doc-note">Jarvis looks for apps on your Mac first. It only goes to a website if no app matches.</p></section><section class="doc-sec" id="browser"><h2>Browser tabs and windows</h2><div class="doc-card"><table><thead><tr><th>Say</th><th>What happens</th></tr></thead><tbody><tr><td>“New tab” · “Open a new tab”</td><td>Opens a new tab in the browser in front</td></tr><tr><td>“Close tab” · “Close this tab”</td><td>Closes the current tab (browsers only)</td></tr><tr><td>“New window”</td><td>Opens a new window</td></tr></tbody></table></div><p class="doc-note">Works in Safari, Brave, Chrome, Firefox, Edge, Arc, Opera and Vivaldi.</p></section><section class="doc-sec" id="search"><h2>Search and websites</h2><div class="doc-card"><table><thead><tr><th>Say</th><th>What happens</th></tr></thead><tbody><tr><td>“Search for best pizza near me”</td><td>Searches in a new tab</td></tr><tr><td>“Find …” · “Look up …” · “Google …”</td><td>Same</td></tr><tr><td>“Search YouTube for lo-fi music”</td><td>Searches the site you name</td></tr><tr><td>“Open W3 Schools website”</td><td>Opens the site directly</td></tr><tr><td>“Go to website Outlook” · “Visit Wikipedia”</td><td>Opens the site directly</td></tr></tbody></table></div></section><section class="doc-sec" id="play"><h2>Play videos you can see</h2><div class="doc-card"><table><thead><tr><th>Say</th><th>What happens</th></tr></thead><tbody><tr><td>“Play Dada Dhamaka” (a title on the screen)</td><td>Finds that title on screen and clicks it</td></tr><tr><td>“Play video 2” · “Play the first video” · “Play the last video”</td><td>Plays that video on the page (YouTube)</td></tr><tr><td>“Click Sign in”</td><td>Clicks that text on screen</td></tr></tbody></table></div><p class="doc-note">Jarvis reads your screen on your Mac to do this. It refuses to click risky words such as delete, buy, pay, send, confirm, install or subscribe.</p></section><section class="doc-sec" id="sound"><h2>Music and sound</h2><div class="doc-card"><table><thead><tr><th>Say</th><th>What happens</th></tr></thead><tbody><tr><td>“Play music” · “Pause the music” · “Resume”</td><td>Play or pause whatever is playing</td></tr><tr><td>“Next song” · “Previous song”</td><td>Skips tracks</td></tr><tr><td>“Volume up” · “Volume down”</td><td>Changes the volume by 10</td></tr><tr><td>“Reduce the sound a little bit” · “Make it louder”</td><td>Changes it by 5 or 10</td></tr><tr><td>“Lower the volume by 20”</td><td>Changes it by exactly that much</td></tr><tr><td>“Set the volume to 40” · “Reduce the volume to 30 percent”</td><td>Sets that level</td></tr><tr><td>“Max volume” · “Half volume” · “Minimum volume”</td><td>100% · 50% · 0%</td></tr><tr><td>“Mute” · “Unmute”</td><td>Mutes or unmutes the Mac</td></tr></tbody></table></div></section><section class="doc-sec" id="folders"><h2>Folders and typing</h2><div class="doc-card"><table><thead><tr><th>Say</th><th>What happens</th></tr></thead><tbody><tr><td>“Open Downloads” · “Open my Documents folder” · “Open Desktop”</td><td>Opens the folder</td></tr><tr><td>“Type hello world”</td><td>Types those words at your cursor</td></tr></tbody></table></div><p class="doc-note">Jarvis types only when you say “type” (or use dictation). Anything else it doesn't understand is ignored.</p></section><section class="doc-sec" id="power"><h2>Computer power (always asks first)</h2><div class="doc-card"><table><thead><tr><th>Say</th><th>What happens</th></tr></thead><tbody><tr><td>“Restart the computer”</td><td>Asks you to confirm</td></tr><tr><td>“Shut down the computer”</td><td>Asks you to confirm</td></tr><tr><td>“Log out”</td><td>Asks you to confirm</td></tr></tbody></table></div><p class="doc-note">These must be said exactly, and the confirmation window defaults to Cancel.</p></section><section class="doc-sec" id="chain"><h2>Chain commands in one sentence</h2><p class="doc-quote">“Hey Jarvis, go to Brave, open a new tab and search for Claude skills.”</p><p class="doc-quote">“Go to Brave and play the second video.”</p><p class="doc-note">Jarvis runs the steps one after another. If any step is quit, restart or shut down, Jarvis refuses the whole sentence, so nothing risky is hidden in a chain.</p></section><section class="doc-sec" id="pause"><h2>Pause Jarvis</h2><div class="doc-card"><table><thead><tr><th>Do this</th><th>Result</th></tr></thead><tbody><tr><td>Double-tap Right ⌥ Option</td><td>Pauses, and again to resume</td></tr><tr><td>Say “Hey Jarvis, pause” (also “stop listening”, “go to sleep”)</td><td>Pauses</td></tr><tr><td>Control + Option + P, or the menu bar icon → Pause Listening</td><td>Pauses or resumes</td></tr></tbody></table></div><p class="doc-note">Watching a video call or using another voice tool? Pause Jarvis so it doesn't react. While paused, Jarvis doesn't listen for “Hey Jarvis”; holding the dictation key still works.</p></section><section class="doc-sec" id="safe"><h2>Built to be safe</h2><div class="doc-card"><ul class="doc-list"><li>Only your voice. Jarvis checks that it's you, for “Hey Jarvis” and for every follow-up command. Other voices (a video, a person nearby) are ignored.</li><li>Nothing is guessed. Jarvis acts only when your whole sentence is a command. “Don't open Safari”, “how do I restart my Mac” and ordinary conversation do nothing.</li><li>Anything serious asks first: quitting apps, restart, shut down, log out.</li><li>Private by design. Your voice and your screen are processed on your Mac and are never sent anywhere. The only online step is finding a website: when you say “open [site] website”, Jarvis looks up the site's address through a search.</li><li>Lower the music while you speak. After “Hey Jarvis”, Jarvis turns the sound down so it can hear you, then puts it back.</li></ul></div></section><section class="doc-sec" id="tips"><h2>Tips for best results</h2><div class="doc-card"><ul class="doc-list"><li>Speak at normal volume, about an arm's length from the Mac. Earphones with a mic work best if music is loud.</li><li>Short, clear commands work best: “Play video 2” is easier to recognise than a long sentence.</li><li>Record your voice again (Settings → Voice → Record Again…) if Jarvis ignores you too often.</li><li>Say the title for anything on screen. Positions work only for videos (“video 2”).</li></ul></div></section><section class="doc-sec" id="settings"><h2>Settings you can change</h2><div class="doc-card"><ul class="doc-list"><li>Always listen for “Hey Jarvis”: on or off</li><li>“Hey Jarvis” runs commands (instead of typing)</li><li>Keep listening after a command: off, 30 seconds, 1 minute, 2 minutes or 5 minutes</li><li>Lower the music while I give a command</li><li>Respond only to my voice, and how strict it is</li><li>Hold-to-talk key</li></ul></div></section><section class="doc-sec" id="limits"><h2>What Jarvis can't do yet</h2><div class="doc-card"><ul class="doc-list"><li>It works on Mac only for now. Windows, Linux and phones are planned separately.</li><li>It can't click a position on a screen it can't read (for example “the third button”).</li><li>It can't control apps' inner menus (for example “export as PDF”).</li><li>Cancelling the Mac's own sound out of the microphone is still experimental, so use earphones or lower the music when it's loud.</li></ul></div></section>
+<p class="doc-empty" id="docEmpty" hidden>No commands match your search.</p>
+</div></div>
+</main>
+<footer><div class="wrap"><a class="brand" href="index.html"><img src="img/icon-64.png" alt="" width="30" height="30">Jarvis Control</a>
+<span>© 2026 Jarvis. Speech recognition by Apple, on-device.</span></div></footer>
+<script>
+(function () {
+  var secs = [].slice.call(document.querySelectorAll(".doc-sec"));
+  var home = document.getElementById("home");
+  var links = [].slice.call(document.querySelectorAll(".doc-side a[data-sec]"));
+  var box = document.getElementById("docSearch");
+  var empty = document.getElementById("docEmpty");
+  function show(id) {
+    var found = secs.some(function (s) { return s.id === id; });
+    secs.forEach(function (s) { s.hidden = !(found && s.id === id); });
+    home.hidden = found;
+    links.forEach(function (a) { a.classList.toggle("on", a.dataset.sec === (found ? id : "home")); });
+    empty.hidden = true;
+    window.scrollTo({ top: document.querySelector(".doc-layout").offsetTop - 80 });
+  }
+  function route() { show(decodeURIComponent(location.hash.slice(1))); }
+  function search() {
+    var q = box.value.trim().toLowerCase();
+    if (!q) { route(); return; }
+    home.hidden = true;
+    var any = false;
+    secs.forEach(function (s) {
+      var titleHit = s.querySelector("h2").textContent.toLowerCase().indexOf(q) >= 0;
+      var rows = [].slice.call(s.querySelectorAll("tbody tr, li, .doc-quote"));
+      var hits = 0;
+      rows.forEach(function (r) {
+        var ok = titleHit || r.textContent.toLowerCase().indexOf(q) >= 0;
+        r.hidden = !ok; if (ok) hits++;
+      });
+      s.hidden = hits === 0 && !titleHit;
+      if (!s.hidden) any = true;
+    });
+    links.forEach(function (a) { a.classList.remove("on"); });
+    empty.hidden = any;
+  }
+  window.addEventListener("hashchange", function () { box.value = ""; secs.forEach(function (s) { [].forEach.call(s.querySelectorAll("[hidden]"), function (r) { r.hidden = false; }); }); route(); });
+  box.addEventListener("input", search);
+  [].forEach.call(document.querySelectorAll("[data-nojs]"), function (e) { e.remove(); });
+  route();
+})();
+</script>
+</body>
+</html>
