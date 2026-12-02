@@ -1,6 +1,0 @@
-// C API of sherpa-onnx (speaker embeddings for "only my voice"). Fetched by: make voiceid
-module CSherpaOnnx [system] {
-    header "../../vendor/sherpa/include/sherpa-onnx/c-api/c-api.h"
-    link "sherpa-onnx-c-api"
-    export *
-}

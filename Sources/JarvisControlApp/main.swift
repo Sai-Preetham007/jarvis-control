@@ -1,3 +1,4 @@
+import JarvisDictation
 import AppKit
 import Combine
 import SwiftUI
@@ -6,7 +7,15 @@ import JarvisCore
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let settings = AppSettings()
-    private lazy var controller = DictationController(settings: settings)
+    private lazy var controlSettings = ControlSettings(app: settings)
+    private lazy var controller: DictationController = {
+        let c = DictationController(settings: settings, identity: .control)
+        // Double-tap Right ⌥ (or ⌃⌥P) pauses and resumes listening.
+        c.pauseGestureEnabled = true
+        return c
+    }()
+    /// Voice commands on top of the engine. The controller holds its delegate weakly, so it lives here.
+    private var session: ControlSession?
     private var statusItem: NSStatusItem!
     private var pauseItem: NSMenuItem!
     private var overlay: OverlayPanel!
@@ -31,9 +40,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), i + 1 < CommandLine.arguments.count {
             if CommandLine.arguments.contains("--fresh") { controller.hideVoiceProfileForSnapshot() }
-            Snapshots.run(into: URL(fileURLWithPath: CommandLine.arguments[i + 1]), settings: settings, controller: controller)
+            Snapshots.run(into: URL(fileURLWithPath: CommandLine.arguments[i + 1]), settings: settings,
+                          control: controlSettings, controller: controller)
             exit(0)
         }
+        // Before anything can start a session (the controller re-arms "Hey Jarvis" on its own timer).
+        session = ControlSession(controller: controller, settings: controlSettings,
+                                 commands: VoiceCommands(injector: controller.injector))
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         overlay = OverlayPanel(controller: controller)
         buildMenu()
@@ -80,7 +93,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func buildMenu() {
         let menu = NSMenu()
         menu.delegate = self
-        let header = NSMenuItem(title: "Jarvis", action: nil, keyEquivalent: "")
+        let header = NSMenuItem(title: Brand.name, action: nil, keyEquivalent: "")
         header.isEnabled = false
         menu.addItem(header)
         toggleItem = NSMenuItem(title: "Start Dictation", action: #selector(toggle), keyEquivalent: "")
@@ -166,7 +179,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func openSettings(tab: SettingsView.Tab) {
         // Rebuilt each time so it opens on the requested tab.
-        let host = NSHostingController(rootView: SettingsView(settings: settings, controller: controller, tab: tab))
+        let host = NSHostingController(rootView: SettingsView(settings: settings, control: controlSettings,
+                                                              controller: controller, tab: tab))
         if let w = settingsWindow {
             w.contentViewController = host
         } else {
@@ -227,7 +241,7 @@ if let i = CommandLine.arguments.firstIndex(of: "--voice-score"), i + 2 < Comman
 // several clip lengths and scoring rules, so the voice check can be tuned on real audio.
 if let i = CommandLine.arguments.firstIndex(of: "--wake-eval"), i + 1 < CommandLine.arguments.count {
     guard let embedder = SpeakerEmbedder.shared else { print("ERROR: voice model not loaded"); exit(1) }
-    guard let profile = VoiceProfile.load() else { print("ERROR: no voiceprint saved"); exit(1) }
+    guard let profile = VoiceProfile.load(for: .control) else { print("ERROR: no voiceprint saved"); exit(1) }
     let dir = URL(fileURLWithPath: CommandLine.arguments[i + 1], isDirectory: true)
     let centroid = profile.centroid
     /// centroid = the app's rule today; max = best single enrollment take; top2 = mean of the best two.
@@ -299,7 +313,7 @@ if let i = CommandLine.arguments.firstIndex(of: "--wake-eval"), i + 1 < CommandL
         if learn {
             var updated = profile
             for (_, e) in realEmbeddings { updated.learn(e) }
-            do { try updated.save(); print("learned \(updated.learned?.count ?? 0) real clips into the voiceprint") }
+            do { try updated.save(for: .control); print("learned \(updated.learned?.count ?? 0) real clips into the voiceprint") }
             catch { print("ERROR saving voiceprint: \(error)") }
         }
     }

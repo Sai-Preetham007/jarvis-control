@@ -22,6 +22,7 @@ enum FollowUpTests {
     static func opensForItsTime() {
         var w = FollowUpWindow()
         w.open(now: 0, seconds: 120); expect(w.isOpen(now: 119)); expect(!w.isOpen(now: 121))
+        expect(!w.isOpen(now: 120)) // closes exactly at its end (strict <, as in the old code)
         w.close(); expect(!w.isOpen(now: 1))
         w.open(now: 0, seconds: 0); expect(!w.isOpen(now: 0.1))
     }

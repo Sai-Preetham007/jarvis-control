@@ -1,4 +1,5 @@
 import AppKit
+import JarvisDictation
 import ScreenCaptureKit
 import Vision
 

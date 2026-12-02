@@ -1,3 +1,4 @@
+import JarvisDictation
 import AppKit
 import Combine
 import SwiftUI

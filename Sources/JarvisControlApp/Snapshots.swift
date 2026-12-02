@@ -1,3 +1,4 @@
+import JarvisDictation
 import AppKit
 import SwiftUI
 
@@ -6,7 +7,7 @@ import SwiftUI
 /// Add `--fresh` to render them as a new user sees them (no voice set up yet).
 @MainActor
 enum Snapshots {
-    static func run(into dir: URL, settings: AppSettings, controller: DictationController) {
+    static func run(into dir: URL, settings: AppSettings, control: ControlSettings, controller: DictationController) {
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         for page in OnboardingView.Page.allCases {
             let w = OnboardingWindow(settings: settings, controller: controller, page: page) {}
@@ -14,7 +15,7 @@ enum Snapshots {
         }
         for tab in SettingsView.Tab.allCases {
             let w = NSWindow(contentViewController: NSHostingController(
-                rootView: SettingsView(settings: settings, controller: controller, tab: tab)))
+                rootView: SettingsView(settings: settings, control: control, controller: controller, tab: tab)))
             w.title = "Jarvis Settings"
             w.styleMask = [.titled, .closable]
             capture(w, dir.appendingPathComponent("settings-\(tab).png"))

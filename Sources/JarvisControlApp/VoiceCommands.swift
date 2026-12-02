@@ -1,4 +1,6 @@
 import AppKit
+import JarvisCore
+import JarvisDictation
 
 /// Voice commands: a finished utterance → the Rust router (`jarvis-route`, bundled in
 /// the app) → a typed action → done on this Mac. The router only *decides*; this file
@@ -741,11 +743,11 @@ final class VoiceCommands {
 }
 
 /// A private, local record of every spoken command and what Jarvis did with it:
-/// ~/Library/Application Support/Jarvis/commands.log. Never leaves this Mac.
+/// ~/Library/Application Support/Jarvis Control/commands.log. Never leaves this Mac.
 enum CommandLog {
     static let url: URL = {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent(Brand.supportFolderName, isDirectory: true)
+            .appendingPathComponent(AppIdentity.control.supportFolder, isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent("commands.log")
     }()
