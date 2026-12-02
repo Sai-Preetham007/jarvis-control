@@ -78,6 +78,9 @@ enum ScreenClick {
         var best: (score: Int, rect: CGRect)?
         for obs in req.results ?? [] {
             guard let text = obs.topCandidates(1).first?.string else { continue }
+            // The words you said are checked above; the text on screen must be safe too.
+            // A line that says "Delete" / "Send" / "Confirm"… is never clicked by voice.
+            guard !isBlocked(text) else { continue }
             let have = Set(words(text))
             let score = want.filter { have.contains($0) }.count
             guard score >= need else { continue }

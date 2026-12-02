@@ -181,6 +181,70 @@ enum StopPhraseTests {
     }
 }
 
+enum SwitchPhraseTests {
+    static let apps = ["Google Chrome", "Slack", "Notes", "TextEdit", "Visual Studio Code", "Safari"]
+
+    static func switchesToNamedApp() {
+        let r = SwitchPhrase.find(in: "Buy milk tomorrow. Switch typing to Slack. Also eggs", apps: apps, isFinal: true)
+        expect(r == .switchTo(before: "Buy milk tomorrow.", app: "Slack", after: "Also eggs"))
+        expect(SwitchPhrase.find(in: "switch typing to notes", apps: apps, isFinal: true)
+               == .switchTo(before: "", app: "Notes", after: ""))
+        expect(SwitchPhrase.find(in: "Switch typing over to Safari.", apps: apps, isFinal: true)
+               == .switchTo(before: "", app: "Safari", after: ""))
+    }
+
+    /// Mirrors DictationController: each command moves `consumed` past itself, so the next
+    /// app is sent only the words after the command, and the old app keeps its words.
+    static func segmentsFollowEachSwitch() {
+        let heard = "Fix the bug. Switch typing to Slack. Standup at ten. Switch typing to notes. Buy eggs"
+        var consumed = 0
+        var delivered: [(app: String, text: String)] = []
+        var app = "Xcode"
+        for _ in 0..<3 {
+            let text = String(heard.dropFirst(consumed))
+            guard case .switchTo(let before, let next, let after) = SwitchPhrase.find(in: text, apps: apps + ["Xcode"], isFinal: true) else { break }
+            delivered.append((app, before))
+            consumed += text.count - after.count
+            app = next
+        }
+        delivered.append((app, SwitchPhrase.visible(in: String(heard.dropFirst(consumed)))))
+        expect(delivered.map(\.app) == ["Xcode", "Slack", "Notes"])
+        expect(delivered.map(\.text) == ["Fix the bug.", "Standup at ten.", "Buy eggs"])
+    }
+
+    static func matchesSpokenShortNames() {
+        // "chrome" → "Google Chrome"; three-word names; the longest spoken name wins.
+        expect(SwitchPhrase.find(in: "switch typing to chrome. hello", apps: apps, isFinal: true)
+               == .switchTo(before: "", app: "Google Chrome", after: "Hello"))
+        expect(SwitchPhrase.find(in: "switch typing to visual studio code and then more", apps: apps, isFinal: true)
+               == .switchTo(before: "", app: "Visual Studio Code", after: "And then more"))
+        expect(SwitchPhrase.match("text edit", in: apps) == "TextEdit")
+        expect(SwitchPhrase.match("slak", in: apps) == nil) // 4 letters: too short for a fuzzy match
+        expect(SwitchPhrase.match("safary", in: apps) == "Safari")
+    }
+
+    static func waitsUntilFinal() {
+        // Interim guesses can still change, so nothing is switched yet and the text from the
+        // command on is held back, not typed.
+        let heard = "Buy milk switch typing to goo"
+        expect(SwitchPhrase.find(in: heard, apps: apps, isFinal: false) == .pending(before: "Buy milk"))
+        expect(SwitchPhrase.visible(in: heard) == "Buy milk")
+        expect(SwitchPhrase.visible(in: "Buy milk and eggs") == "Buy milk and eggs")
+        expect(SwitchPhrase.find(in: "Buy milk and eggs", apps: apps, isFinal: true) == .none)
+    }
+
+    static func unknownAppIsReportedNotGuessed() {
+        let r = SwitchPhrase.find(in: "switch typing to Zoomzoom. thanks", apps: apps, isFinal: true)
+        expect(r == .unknownApp(before: "", spoken: "Zoomzoom", after: "Thanks"))
+    }
+
+    static func ordinaryUseOfTheWordsIsLeftAlone() {
+        expect(SwitchPhrase.find(in: "please switch the lights on", apps: apps, isFinal: true) == .none)
+        expect(SwitchPhrase.find(in: "typing to slack is slow", apps: apps, isFinal: true) == .none)
+        expect(SwitchPhrase.visible(in: "I switch my typing style") == "I switch my typing style")
+    }
+}
+
 enum WakeTimingTests {
     static func w(_ t: String, _ a: Double, _ b: Double) -> TimedWord { TimedWord(text: t, start: a, end: b) }
     static func near(_ r: (start: Double, end: Double)?, _ a: Double, _ b: Double) -> Bool {
@@ -233,6 +297,7 @@ let suites: [(String, [() -> Void])] = [
     ("WakeTiming", [WakeTimingTests.perWord, WakeTimingTests.singleRun, WakeTimingTests.noName]),
     ("VoiceMatch", [VoiceMatchTests.cosineAndCentroid, VoiceMatchTests.trimsSilence]),
     ("StopPhrase", [StopPhraseTests.stripsTrailingStop, StopPhraseTests.realRecognizerOutput, StopPhraseTests.onlyAtTheEnd]),
+    ("SwitchPhrase", [SwitchPhraseTests.switchesToNamedApp, SwitchPhraseTests.segmentsFollowEachSwitch, SwitchPhraseTests.matchesSpokenShortNames, SwitchPhraseTests.waitsUntilFinal, SwitchPhraseTests.unknownAppIsReportedNotGuessed, SwitchPhraseTests.ordinaryUseOfTheWordsIsLeftAlone]),
     ("WakePhrase", [WakePhraseTests.findsWakeAndRemainder, WakePhraseTests.ignoresNonWake, WakePhraseTests.usesFirstWakeOnly, WakePhraseTests.countsAndPicksOccurrence, WakePhraseTests.tailKeepsLastWords]),
     ("TextDiff", [TextDiffTests.correctsTailOnly, TextDiffTests.appendAndClear, TextDiffTests.countsGraphemesNotBytes, TextDiffTests.replayReproducesTarget]),
     ("Transcript", [TranscriptTests.volatileReplacesFinalAppends, TranscriptTests.noSpaceBeforePunctuation, TranscriptTests.trimsLeadingSpace]),

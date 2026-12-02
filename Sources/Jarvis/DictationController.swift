@@ -66,6 +66,9 @@ final class DictationController: ObservableObject {
     private var debugSaveNextFinal = false
     /// Wake listening is paused (the mic is being used to record the owner's voice).
     private var wakePaused = false
+    /// Characters at the start of the dictation text that belong to earlier segments (before a
+    /// "switch typing to …" command), so the new app gets only what follows.
+    private var consumed = 0
 
     /// Voice-started dictation ends after this much silence (Settings)…
     private var silenceToStop: TimeInterval { settings.silenceSeconds }
@@ -102,6 +105,11 @@ final class DictationController: ObservableObject {
         // Silence detection for voice-started dictation.
         Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.checkSilence() }
+        }
+        injector.onHold = { [weak self] message in
+            guard let self else { return }
+            if let message { status = message }
+            else if status.hasPrefix("Holding your words") || status.hasPrefix("Click into a text box") { status = "" }
         }
         commands.onFeedback = { [weak self] msg in self?.showFeedback(msg) }
         commands.onPause = { [weak self] in if self?.userPaused == false { self?.togglePause() } }
@@ -304,7 +312,8 @@ final class DictationController: ObservableObject {
         state = .listening
         stopRequested = false
         stopPhraseOutput = nil
-        injector.reset()
+        consumed = 0
+        injector.begin(target: TextInjector.frontmostTarget())
         dictationStartedAt = Self.now
         lastSpeechAt = Self.now
         sound("Tink")
@@ -463,7 +472,8 @@ final class DictationController: ObservableObject {
         stopPhraseOutput = nil
         cancelRequested = false
         transcript = Transcript()
-        injector.reset()
+        consumed = 0
+        injector.begin(target: TextInjector.frontmostTarget())
         status = ""
         sound("Tink")
 
@@ -536,8 +546,11 @@ final class DictationController: ObservableObject {
             let before = output()
             transcript.apply(text, isFinal: isFinal)
             if output() != before { lastSpeechAt = Self.now }
+            // "Switch typing to Slack": send what came before to the old app, then move on.
+            // Only for dictation: a voice command session never types.
+            if stopPhraseOutput == nil, !isCommand { applySwitchCommands(isFinal: isFinal) }
             // "Stop Jarvis" / "Thanks Jarvis": freeze the text before it and stop now.
-            if stopPhraseOutput == nil, let kept = StopPhrase.textBeforeStop(in: rawOutput()) {
+            if stopPhraseOutput == nil, let kept = StopPhrase.textBeforeStop(in: remainder()) {
                 stopPhraseOutput = kept
                 typeCurrent()
                 stop()
@@ -549,15 +562,68 @@ final class DictationController: ObservableObject {
         }
     }
 
-    /// The text that should end up in the target app.
+    /// The text that should end up in the target app. A "switch typing to …" command that is
+    /// still being spoken (or not confirmed yet) is held back, never typed.
     private func output() -> String {
-        stopPhraseOutput ?? rawOutput()
+        if isCommand { return stopPhraseOutput ?? remainder() } // a command is the whole sentence
+        return SwitchPhrase.visible(in: stopPhraseOutput ?? remainder())
     }
 
-    private func rawOutput() -> String {
+    /// Everything dictated so far (after "Hey Jarvis" for voice dictation).
+    private func dictated() -> String {
         switch trigger {
         case .hotkey: return transcript.text
         case .voice: return WakePhrase.textAfterWake(in: transcript.text, occurrence: wakeOccurrence) ?? ""
+        }
+    }
+
+    /// What's been said for the current target: the dictation minus earlier segments.
+    private func remainder() -> String {
+        let all = dictated()
+        return consumed > 0 ? String(all.dropFirst(consumed)) : all
+    }
+
+    // MARK: Switching apps by voice (dictation only)
+
+    private static func runningAppNames() -> [String] {
+        NSWorkspace.shared.runningApplications
+            .filter { $0.activationPolicy == .regular }
+            .compactMap(\.localizedName)
+    }
+
+    /// Carries out any complete "switch typing to <app>" commands in the dictation.
+    private func applySwitchCommands(isFinal: Bool) {
+        for _ in 0..<3 {
+            let text = remainder()
+            switch SwitchPhrase.find(in: text, apps: isFinal ? Self.runningAppNames() : [], isFinal: isFinal) {
+            case .none, .pending:
+                return
+            case .switchTo(let before, let appName, let after):
+                deliverSegment(before)
+                consumed += max(0, text.count - after.count)
+                guard let app = NSWorkspace.shared.runningApplications.first(where: {
+                    $0.activationPolicy == .regular && $0.localizedName == appName
+                }) else { return }
+                injector.begin(target: TextInjector.Target(pid: app.processIdentifier, name: appName))
+                // Bring it forward: typing only ever goes to the front app, and you asked to move there.
+                app.activate()
+                status = "Typing to \(appName)"
+                sound("Tink")
+            case .unknownApp(let before, let spoken, let after):
+                deliverSegment(before)
+                consumed += max(0, text.count - after.count)
+                let still = injector.currentTarget?.name ?? "the same app"
+                status = "No running app called “\(spoken)”. Still typing to \(still)."
+                sound("Basso")
+            }
+        }
+    }
+
+    /// Finish the text for the app being left (or kept, for an unknown name).
+    private func deliverSegment(_ text: String) {
+        switch settings.insertMode {
+        case .live: injector.update(to: text)
+        case .pasteWhenDone: injector.paste(text)
         }
     }
 

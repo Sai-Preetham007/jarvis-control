@@ -11,6 +11,9 @@ final class VoiceCommands {
     /// "Jarvis, pause": stop listening until resumed (⌃⌥P or the menu).
     var onPause: (() -> Void)?
     private let injector: TextInjector
+    /// After "go to Brave": the app that must be in front before Jarvis clicks anything, so a
+    /// chained "… and play music" never clicks in the app you just left.
+    private var expectedFront: (name: String, url: URL?, until: Date)?
     /// The sentence being handled, for the capture log.
     private var heard = ""
     /// After "new tab" in a browser: the next sentence is a search (until this time).
@@ -378,7 +381,7 @@ final class VoiceCommands {
         if frontBrowser {
             if !newTabOpen { injector.tapKey(17, flags: .maskCommand) }
             DispatchQueue.main.asyncAfter(deadline: .now() + (newTabOpen ? 0 : 0.5)) { [injector] in
-                injector.paste(url.absoluteString)
+                injector.pasteToFrontApp(url.absoluteString)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { injector.tapKey(36) }
             }
         } else {
@@ -448,6 +451,7 @@ final class VoiceCommands {
     private func playVideo(number n: Int) {
         onFeedback?("Looking at the videos on screen…")
         Task {
+            guard await frontIsReady() else { return }
             let items = await PageVideos.visible()
             guard !items.isEmpty else {
                 CommandLog.write(heard, "FAILED", "no videos found on this page")
@@ -502,6 +506,7 @@ final class VoiceCommands {
         }
         onFeedback?("Looking for “\(target)”…")
         Task {
+            guard await frontIsReady() else { return }
             let outcome = await ScreenClick.click(target)
             switch outcome {
             case .clicked(let t): CommandLog.write(heard, "OK", "Clicked “\(t)” on screen"); onFeedback?("Clicked “\(t)”"); sound("Pop")
@@ -509,6 +514,26 @@ final class VoiceCommands {
             case .failed(let why): CommandLog.write(heard, "FAILED", why); onFeedback?(why); sound("Basso")
             }
         }
+    }
+
+    /// True when it's safe to click: either no app switch is pending, or the app you asked for is now
+    /// in front (waits up to 3 s for it). Otherwise nothing is clicked: the click would land in
+    /// whatever app is still in front, e.g. on a Delete button in Mail.
+    private func frontIsReady() async -> Bool {
+        guard let want = expectedFront, Date() < want.until else { expectedFront = nil; return true }
+        for _ in 0..<15 {
+            let front = NSWorkspace.shared.frontmostApplication
+            if front?.localizedName == want.name || (want.url != nil && front?.bundleURL == want.url) {
+                expectedFront = nil
+                return true
+            }
+            try? await Task.sleep(for: .milliseconds(200))
+        }
+        expectedFront = nil
+        CommandLog.write(heard, "REFUSED", "\(want.name) didn't come to the front, so nothing was clicked")
+        onFeedback?("\(want.name) isn't in front, so I didn't click")
+        sound("Basso")
+        return false
     }
 
     // MARK: Chained commands ("go to Brave, open a new tab and open W3 schools")
@@ -603,7 +628,7 @@ final class VoiceCommands {
             if !newTabAlreadyOpen { injector.tapKey(17, flags: .maskCommand) }
             let text = openTopResult ? urlString : query
             DispatchQueue.main.asyncAfter(deadline: .now() + wait) { [injector] in
-                injector.paste(text)
+                injector.pasteToFrontApp(text)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { injector.tapKey(36) } // Return
             }
         } else if let url = URL(string: urlString) {
@@ -621,6 +646,7 @@ final class VoiceCommands {
         switch kind {
         case "OpenApp", "SwitchApp":
             guard let name = v["name"] as? String, let url = apps[name] else { return fail("App not found") }
+            expectedFront = (name, url, Date().addingTimeInterval(8))
             let cfg = NSWorkspace.OpenConfiguration()
             cfg.activates = true
             NSWorkspace.shared.openApplication(at: url, configuration: cfg) { _, error in
@@ -665,7 +691,7 @@ final class VoiceCommands {
 
         case "TypeText":
             guard let text = v["text"] as? String else { return }
-            injector.paste(text)
+            injector.pasteToFrontApp(text)
             done("Typed")
 
         case "Power":
