@@ -1,0 +1,15 @@
+{
+  "originHash" : "70a4d4b01005cd24362fe82d2bcfe35501c8398b58918ef8487083ac251fa6ce",
+  "pins" : [
+    {
+      "identity" : "jarvis-dictate",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Sai-Preetham007/jarvis-dictate.git",
+      "state" : {
+        "revision" : "46197790ea8dbf8518c3a1d09d1f780cdb78f97b",
+        "version" : "1.3.0"
+      }
+    }
+  ],
+  "version" : 3
+}

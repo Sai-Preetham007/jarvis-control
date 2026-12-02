@@ -1,7 +1,0 @@
-# Build outputs and generated bindings (recreated by `make`).
-rust/target/
-.build/
-.build-tsan/
-build/
-Sources/uniffi_demoFFI/
-Sources/UniffiDemoBindings/

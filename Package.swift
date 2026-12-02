@@ -2,36 +2,35 @@
 import PackageDescription
 
 let package = Package(
-    name: "Jarvis",
+    name: "JarvisControl",
     platforms: [.macOS("26.0")],
     products: [
-        .executable(name: "Jarvis", targets: ["Jarvis"]),
+        .executable(name: "JarvisControl", targets: ["JarvisControlApp"]),
+    ],
+    dependencies: [
+        // The dictation engine (listening, speech, wake word, voice ID, hotkey, typing, overlay).
+        .package(url: "https://github.com/Sai-Preetham007/jarvis-dictate.git", from: "1.3.0"),
     ],
     targets: [
-        // Pure logic (text diffing, transcript assembly, hotkey gesture, wake/stop
-        // phrases, voice matching): unit checked by `make test`.
-        .target(name: "JarvisCore"),
-        // sherpa-onnx C API (on-device speaker verification). Run `make voiceid` first.
-        .systemLibrary(name: "CSherpaOnnx", path: "Sources/CSherpaOnnx"),
-        // The menu-bar app: audio, speech, hotkey, typing, UI.
+        // Control's own pure logic (command-mode rule, follow-up window, settings keys).
+        .target(name: "ControlLogic",
+                dependencies: [.product(name: "JarvisCore", package: "jarvis-dictate")]),
+        // The Jarvis Control menu-bar app: the engine plus voice commands, screen clicks and videos.
         .executableTarget(
-            name: "Jarvis",
-            dependencies: ["JarvisCore", "CSherpaOnnx"],
+            name: "JarvisControlApp",
+            dependencies: [.product(name: "JarvisDictation", package: "jarvis-dictate"), "ControlLogic"],
             linkerSettings: [
-                .linkedFramework("Speech"),
-                .linkedFramework("AVFoundation"),
-                .linkedFramework("AppKit"),
-                .linkedFramework("ServiceManagement"),
+                // SwiftPM has no rpath setting, so this one flag stays (allowed in a root package).
                 .unsafeFlags([
-                    "-L\(Context.packageDirectory)/vendor/sherpa/lib",
-                    // Bundled app: dylibs live in Jarvis.app/Contents/Frameworks.
+                    // Bundled app: the voice-ID dylibs live in Jarvis Control.app/Contents/Frameworks.
                     "-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks",
                 ]),
             ]
         ),
-        // Unit checks for JarvisCore as a plain executable (`make test`), so they run
-        // with just the Command Line Tools: no Xcode or test-framework macros needed.
-        .executableTarget(name: "JarvisCoreChecks", dependencies: ["JarvisCore"]),
+        // Unit checks for ControlLogic as a plain executable, so they run with just
+        // the Command Line Tools: no Xcode or test-framework macros needed.
+        .executableTarget(name: "JarvisControlChecks",
+                          dependencies: ["ControlLogic", .product(name: "JarvisCore", package: "jarvis-dictate")]),
     ],
     swiftLanguageModes: [.v5]
 )

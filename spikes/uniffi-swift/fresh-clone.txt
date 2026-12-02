@@ -1,8 +1,0 @@
-Fresh-clone test, 2026-11-29T19:13Z, commit 28187c5, branch phase0
-$ git clone --branch phase0 <repo> $TMPDIR/jarvis-fresh && make -C $TMPDIR/jarvis-fresh/spikes/uniffi-swift run
-Build complete! (17.72 sec)
-.build/release/UniffiDemo all
-Rust says: uniffi_demo 0.1.0
-✔ shapes: all 11 checks passed
-  8 readers × 10000 calls, writer swapped the list 104991 times
-✔ concurrency: all 240005 checks passed

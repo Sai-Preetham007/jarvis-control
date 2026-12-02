@@ -1,0 +1,175 @@
+<nav class="nav" aria-label="Main"><div class="wrap">
+<a class="brand" href="./"><img src="img/icon-64.png" alt="" width="30" height="30">Jarvis Control</a>
+<div class="nav-links"><a href="{{DICTATE_PAGE}}">Jarvis Dictate</a><a href="#what">What it does</a><a href="commands.html">Voice commands</a><a href="#permissions">Permissions</a><a href="#faq">FAQ</a></div>
+<a class="btn btn-primary" href="#download">Download</a></div></nav>
+<div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="dots"></i></div>
+<main id="top">
+<header class="hero"><div class="wrap"><div class="hero-copy">
+<span class="badge"><i></i>Voice control for macOS</span>
+<h1>Say it. <span class="grad">Your Mac does it.</span></h1>
+<p class="lede">Jarvis Control listens for “Hey Jarvis” and runs your Mac by voice: open apps, switch windows, search the web, play videos and music, set the volume. It also types what you dictate. Everything is processed on your Mac and it answers only to your voice.</p>
+<div class="hero-ctas"><a class="btn btn-primary btn-lg" href="#download"><svg class="ico"><use href="#i-down"/></svg>Download Jarvis Control</a><a class="btn btn-ghost btn-lg" href="commands.html">See voice commands</a></div>
+<p class="req">Free · Version {{CONTROL_VERSION}} · {{CONTROL_SIZE}} · Apple silicon Macs · macOS 26 or later</p>
+<p class="req">Only want voice typing? <a href="{{DICTATE_PAGE}}dictate/">Jarvis Dictate</a> is a separate, smaller app.</p>
+</div></div></header>
+<section id="what"><div class="wrap">
+<div class="head"><span class="eyebrow">What it does</span><h2>Watch it work.</h2>
+<p class="lede">Say it in everyday words. Here is what happens on your Mac.</p></div>
+<div class="cdemos">
+
+<figure class="card cdemo" data-scene="apps"><figcaption><h3>Switch apps</h3><p>“Open Spotify.” “Switch to Safari.”</p></figcaption>
+<div class="cscene"><div class="cap"><i class="eq"><b></b><b></b><b></b><b></b></i><span class="capt"></span></div>
+<div class="dock">
+<div class="app" data-n="Mail" style="--c:#4da3ff">M</div><div class="app" data-n="Safari" style="--c:#35c9c0">S</div>
+<div class="app" data-n="Spotify" style="--c:#2fd36b">♪</div><div class="app" data-n="Notes" style="--c:#ffc83d">N</div></div>
+<div class="win"><div class="wbar"><i></i><i></i><i></i><span class="wname"></span></div><div class="wl"></div><div class="wl s"></div><div class="wl"></div></div></div></figure>
+
+<figure class="card cdemo" data-scene="web"><figcaption><h3>Search and play</h3><p>“Search Google for lofi beats.” “Play video 2.”</p></figcaption>
+<div class="cscene"><div class="cap"><i class="eq"><b></b><b></b><b></b><b></b></i><span class="capt"></span></div>
+<div class="browser"><div class="addr"><span class="atext"></span></div>
+<div class="thumbs"><div class="th"><b>1</b></div><div class="th"><b>2</b><svg viewBox="0 0 24 24" class="pl"><path d="M8 5v14l11-7Z"/></svg><u></u></div><div class="th"><b>3</b></div></div></div></div></figure>
+
+<figure class="card cdemo" data-scene="sound"><figcaption><h3>Sound and music</h3><p>“Volume up.” “Set volume to 40.” “Mute.”</p></figcaption>
+<div class="cscene"><div class="cap"><i class="eq"><b></b><b></b><b></b><b></b></i><span class="capt"></span></div>
+<div class="vol"><svg viewBox="0 0 24 24" class="spk"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="xmute" d="M16 9l5 6M21 9l-5 6"/></svg>
+<div class="track"><div class="fill"></div><div class="knob"></div></div><span class="vnum">40</span></div>
+<div class="music"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="mlabel">Now playing</span></div></div></figure>
+
+<figure class="card cdemo" data-scene="safe"><figcaption><h3>Always asks first</h3><p>Quit, restart and shut down need your OK.</p></figcaption>
+<div class="cscene"><div class="cap"><i class="eq"><b></b><b></b><b></b><b></b></i><span class="capt"></span></div>
+<div class="ask"><div class="asktitle">Shut down your Mac?</div><div class="askrow"><span class="ab">Cancel</span><span class="ab go">Shut down</span></div><div class="askhint">Say “confirm” or “cancel”</div></div>
+<div class="done"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Cancelled. Nothing happened.</div></div></figure>
+
+</div></div></section>
+<style>
+.cdemos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(1rem, 2.2vw, 1.6rem); }
+.cdemo { display: grid; gap: 1rem; align-content: start; }
+.cdemo h3 { font-size: 1.25rem; } .cdemo figcaption p { color: var(--muted); font-size: .98rem; margin-top: .3rem; }
+.cscene { position: relative; height: 236px; border-radius: 16px; padding: 14px; overflow: hidden; background: rgba(8, 7, 26, .55); box-shadow: inset 0 0 0 1px var(--edge); display: grid; grid-template-rows: auto 1fr; gap: 12px; }
+.cap { display: flex; align-items: center; gap: .6rem; padding: .5rem .8rem; border-radius: 999px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--edge); font-size: .95rem; min-height: 38px; }
+.cap .capt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cap .capt:empty::before { content: "Listening…"; color: var(--muted); }
+.eq { display: flex; align-items: center; gap: 2px; height: 16px; flex: none; } .eq b { width: 3px; height: 100%; border-radius: 2px; background: linear-gradient(var(--lilac), var(--iris)); animation: eq 1.1s ease-in-out infinite; }
+.eq b:nth-child(2) { animation-delay: -.3s; } .eq b:nth-child(3) { animation-delay: -.6s; } .eq b:nth-child(4) { animation-delay: -.8s; }
+/* apps */
+.dock { display: flex; justify-content: center; gap: 14px; align-self: end; position: absolute; left: 0; right: 0; bottom: 14px; }
+.app { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font: 700 1.2rem/1 var(--display); color: #10102a; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 100%, white 25%), var(--c)); transition: transform .35s var(--ease), box-shadow .35s; }
+.app.on { transform: translateY(-14px) scale(1.18); box-shadow: 0 0 0 2px rgba(255,255,255,.7), 0 12px 26px -6px var(--c); }
+.win { position: absolute; left: 22px; right: 22px; top: 62px; height: 92px; border-radius: 12px; background: linear-gradient(160deg, rgba(60,52,130,.9), rgba(30,27,72,.95)); box-shadow: inset 0 0 0 1px var(--edge); padding: 8px 12px; opacity: 0; transform: translateX(40px) scale(.96); transition: opacity .4s var(--ease), transform .45s var(--ease); }
+.win.in { opacity: 1; transform: none; } .win.out { opacity: 0; transform: translateX(-40px) scale(.96); }
+.wbar { display: flex; align-items: center; gap: 5px; margin-bottom: 8px; } .wbar i { width: 8px; height: 8px; border-radius: 50%; background: #ff6b6b; } .wbar i:nth-child(2) { background: #ffc83d; } .wbar i:nth-child(3) { background: #3fd37a; }
+.wname { margin-left: 6px; font: 500 .74rem/1 var(--mono); color: var(--muted); } .wl { height: 8px; border-radius: 4px; background: rgba(255,255,255,.14); margin-top: 8px; width: 90%; } .wl.s { width: 60%; }
+/* web */
+.browser { border-radius: 12px; background: rgba(30,27,72,.8); box-shadow: inset 0 0 0 1px var(--edge); padding: 10px; display: grid; gap: 10px; align-content: start; }
+.addr { height: 28px; border-radius: 999px; background: rgba(255,255,255,.08); padding: 0 12px; display: flex; align-items: center; font: 500 .8rem/1 var(--mono); color: var(--ink); } .atext::after { content: ""; display: inline-block; width: 1px; height: 12px; background: var(--lilac); margin-left: 2px; vertical-align: -2px; animation: blink 1s steps(2) infinite; }
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.th { position: relative; height: 76px; border-radius: 10px; background: linear-gradient(150deg, rgba(140,134,255,.35), rgba(182,143,246,.2)); opacity: 0; transform: translateY(10px); transition: opacity .4s var(--ease), transform .4s var(--ease), box-shadow .3s; overflow: hidden; }
+.th.in { opacity: 1; transform: none; } .th b { position: absolute; top: 6px; left: 8px; font: 500 .72rem/1 var(--mono); color: var(--muted); }
+.th .pl { position: absolute; inset: 0; margin: auto; width: 28px; height: 28px; fill: #fff; opacity: 0; transition: opacity .3s; } .th u { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: linear-gradient(90deg, var(--lilac), var(--iris)); }
+.th.hit { box-shadow: 0 0 0 2px var(--lilac), 0 10px 24px -8px var(--lilac); } .th.hit .pl { opacity: 1; } .th.hit u { width: 100%; transition: width 2.4s linear; }
+/* sound */
+.vol { display: flex; align-items: center; gap: 14px; margin-top: 6px; } .spk { width: 30px; height: 30px; fill: var(--ink); stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; flex: none; } .spk .waves, .spk .xmute { fill: none; } .spk .xmute { opacity: 0; } .vol.muted .xmute { opacity: 1; } .vol.muted .waves { opacity: 0; }
+.track { position: relative; flex: 1; height: 10px; border-radius: 99px; background: rgba(255,255,255,.12); } .fill { height: 100%; width: 40%; border-radius: inherit; background: linear-gradient(90deg, var(--iris), var(--lilac)); transition: width .8s var(--ease); }
+.knob { position: absolute; top: 50%; left: 40%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.5); transition: left .8s var(--ease); } .vnum { width: 2.2em; text-align: right; font: 600 1.15rem/1 var(--mono); }
+.music { position: absolute; left: 14px; right: 14px; bottom: 14px; height: 76px; display: flex; align-items: flex-end; gap: 6px; } .music i { flex: 1; height: 100%; border-radius: 4px 4px 0 0; background: linear-gradient(var(--lilac), var(--iris)); transform-origin: bottom; animation: mus 1.2s ease-in-out infinite; opacity: .85; }
+.music i:nth-child(2) { animation-delay: -.2s; } .music i:nth-child(3) { animation-delay: -.5s; } .music i:nth-child(4) { animation-delay: -.8s; } .music i:nth-child(5) { animation-delay: -.3s; } .music i:nth-child(6) { animation-delay: -.65s; } .music i:nth-child(7) { animation-delay: -.1s; } .music i:nth-child(8) { animation-delay: -.9s; }
+@keyframes mus { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } } .mlabel { position: absolute; left: 2px; top: -20px; font: 500 .7rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.cdemo[data-scene="sound"].is-muted .music i { animation-play-state: paused; transform: scaleY(.12); opacity: .4; }
+/* safe */
+.ask { position: absolute; left: 50%; top: 60px; width: min(86%, 300px); translate: -50% 0; border-radius: 14px; padding: 12px 14px; background: linear-gradient(160deg, rgba(64,56,138,.95), rgba(30,27,72,.98)); box-shadow: inset 0 0 0 1px var(--edge), 0 16px 40px -14px rgba(0,0,0,.8); text-align: center; opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .35s var(--ease), transform .4s var(--ease); }
+.ask.in { opacity: 1; transform: none; } .asktitle { font: 700 1.05rem/1.2 var(--display); } .askrow { display: flex; gap: 10px; margin: 12px 0 8px; } .ab { flex: 1; padding: .5rem; border-radius: 10px; background: rgba(255,255,255,.1); font-size: .88rem; transition: box-shadow .3s, background .3s; } .ab.go { background: rgba(240,141,180,.22); color: #ffc1d8; } .ab.pick { box-shadow: 0 0 0 2px var(--lilac); background: rgba(182,143,246,.3); } .askhint { font: 500 .7rem/1.3 var(--mono); color: var(--muted); }
+.done { position: absolute; left: 50%; top: 104px; translate: -50% 0; display: flex; align-items: center; gap: .5rem; padding: .55rem .9rem; border-radius: 999px; background: rgba(63,211,122,.16); box-shadow: inset 0 0 0 1px rgba(63,211,122,.4); font-size: .92rem; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s; white-space: nowrap; } .done svg { width: 18px; height: 18px; fill: none; stroke: #3fd37a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .done.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .eq b, .music i { animation: none; } .music i { transform: scaleY(.6); } }
+</style>
+<script>
+(function () {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const seen = new Map();
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => seen.set(e.target, e.isIntersecting))) : null;
+  async function wait(el, ms) { await sleep(ms); while (io && !seen.get(el) || document.hidden) await sleep(400); }
+  async function say(el, cap, text) { cap.textContent = ""; for (let i = 1; i <= text.length; i++) { cap.textContent = "“" + text.slice(0, i) + (i < text.length ? "" : "”"); await sleep(34); } await wait(el, 350); }
+  const $ = (el, q) => el.querySelector(q), $$ = (el, q) => [...el.querySelectorAll(q)];
+
+  const scenes = {
+    async apps(el) {
+      const cap = $(el, ".capt"), apps = $$(el, ".app"), win = $(el, ".win"), wname = $(el, ".wname");
+      const seq = [["open Spotify", 2], ["switch to Safari", 1], ["open Notes", 3], ["switch to Mail", 0]];
+      for (const [t, i] of seq) {
+        await say(el, cap, t);
+        win.classList.remove("in"); win.classList.add("out"); await wait(el, 300);
+        apps.forEach((a, k) => a.classList.toggle("on", k === i));
+        wname.textContent = apps[i].dataset.n; win.classList.remove("out"); void win.offsetWidth; win.classList.add("in");
+        await wait(el, 1700);
+      }
+      apps.forEach(a => a.classList.remove("on")); win.classList.remove("in"); win.classList.add("out"); cap.textContent = ""; await wait(el, 700);
+    },
+    async web(el) {
+      const cap = $(el, ".capt"), at = $(el, ".atext"), th = $$(el, ".th");
+      th.forEach(t => t.classList.remove("in", "hit")); at.textContent = "";
+      await say(el, cap, "search Google for lofi beats");
+      for (const ch of "google.com/search?q=lofi beats") { at.textContent += ch; await sleep(22); }
+      for (const t of th) { t.classList.add("in"); await sleep(160); }
+      await wait(el, 700); await say(el, cap, "play video 2");
+      th[1].classList.add("hit"); await wait(el, 2800);
+      th[1].classList.remove("hit"); await sleep(50); cap.textContent = ""; await wait(el, 400);
+    },
+    async sound(el) {
+      const cap = $(el, ".capt"), fill = $(el, ".fill"), knob = $(el, ".knob"), num = $(el, ".vnum"), vol = $(el, ".vol");
+      const set = v => { fill.style.width = v + "%"; knob.style.left = v + "%"; const from = +num.textContent, t0 = performance.now(); (function f(n) { const k = Math.min(1, (n - t0) / 800); num.textContent = Math.round(from + (v - from) * k); if (k < 1) requestAnimationFrame(f); })(t0); };
+      for (const [t, v, mute] of [["volume up", 70], ["set volume to 40", 40], ["mute", 0, true], ["unmute", 40]]) {
+        await say(el, cap, t); vol.classList.toggle("muted", !!mute); el.classList.toggle("is-muted", !!mute); set(v); await wait(el, 1500);
+      }
+      cap.textContent = ""; await wait(el, 500);
+    },
+    async safe(el) {
+      const cap = $(el, ".capt"), ask = $(el, ".ask"), done = $(el, ".done"), cancel = $(el, ".ab:not(.go)");
+      done.classList.remove("in");
+      await say(el, cap, "shut down"); ask.classList.add("in"); await wait(el, 1800);
+      await say(el, cap, "cancel"); cancel.classList.add("pick"); await wait(el, 500);
+      ask.classList.remove("in"); done.classList.add("in"); await wait(el, 2200);
+      done.classList.remove("in"); cancel.classList.remove("pick"); cap.textContent = ""; await wait(el, 600);
+    },
+  };
+  document.querySelectorAll(".cdemo").forEach(el => {
+    if (io) io.observe(el);
+    if (reduced) { el.classList.add("static"); return; }
+    (async () => { for (;;) await scenes[el.dataset.scene](el); })();
+  });
+  if (reduced) {   // still frames: the end state of each demo
+    const g = q => document.querySelector(q);
+    g(".cdemo[data-scene=apps] .app:nth-child(3)").classList.add("on");
+    document.querySelectorAll(".cdemo[data-scene=web] .th").forEach(t => t.classList.add("in"));
+    g(".cdemo[data-scene=safe] .ask").classList.add("in");
+  }
+})();
+</script>
+<section id="permissions" style="padding-top:0"><div class="wrap">
+<div class="head"><span class="eyebrow">Permissions</span><h2>What it asks for, and why</h2>
+<p class="lede">Controlling a Mac needs more access than typing. You grant each one yourself in System Settings, and you can revoke it any time.</p></div>
+<ul class="includes">
+<li><span class="icon3d"><svg class="ico"><use href="#i-check"/></svg></span>Microphone: to hear you. Audio never leaves your Mac.</li>
+<li><span class="icon3d"><svg class="ico"><use href="#i-check"/></svg></span>Speech Recognition: Apple's on-device model turns speech into text.</li>
+<li><span class="icon3d"><svg class="ico"><use href="#i-check"/></svg></span>Accessibility: to type, press keys and click for you.</li>
+<li><span class="icon3d"><svg class="ico"><use href="#i-check"/></svg></span>Automation (System Events): only to restart, shut down or log out, after you confirm.</li>
+<li><span class="icon3d"><svg class="ico"><use href="#i-check"/></svg></span>Screen Recording: only for “click …” by voice, to read what's on screen on your Mac.</li>
+</ul></div></section>
+<section id="download" style="padding-top:0"><div class="wrap"><div class="card" style="display:grid; gap:1rem; justify-items:start;">
+<span class="eyebrow">Download</span><h2>Jarvis Control</h2>
+<p class="lede">Free, every feature, no account. Each version of Jarvis Control is released separately from Jarvis Dictate.</p>
+<a class="btn btn-primary btn-lg" href="{{CONTROL_DMG_URL}}"><svg class="ico"><use href="#i-down"/></svg>Download Jarvis Control</a>
+<p class="req">{{CONTROL_DMG}} · Version {{CONTROL_VERSION}} · <a href="{{CONTROL_NOTES_URL}}">Release notes</a></p>
+</div></div></section>
+<section id="faq" style="padding-top:0"><div class="wrap faq-grid">
+<div class="head"><span class="eyebrow">Questions</span><h2>Before you download</h2></div>
+<div class="faq">
+<details><summary>Do I need Jarvis Dictate as well?</summary><p>No. Jarvis Control also types what you dictate, so it covers both. They are separate apps and don't share settings, so you can use either one or both (not at the same time, since they would both listen to the same shortcut keys).</p></details>
+<details><summary>I only want to type by voice. Which app?</summary><p>Choose <a href="{{DICTATE_PAGE}}dictate/">Jarvis Dictate</a>. It never controls your Mac and asks for fewer permissions.</p></details>
+<details><summary>Can someone else control my Mac with my voice assistant?</summary><p>If you've set up your voice, Jarvis Control ignores other voices. Risky actions like quitting apps, restart and shut down always ask for confirmation.</p></details>
+<details><summary>Does it work offline?</summary><p>Yes, after macOS downloads Apple's speech model once for your language. Audio is processed on your Mac.</p></details>
+<details><summary>Which Macs does it run on?</summary><p>Apple silicon Macs running macOS 26 or later.</p></details>
+</div></div></section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol></svg>
+</main>
+<footer><div class="wrap"><a class="brand" href="./"><img src="img/icon-64.png" alt="" width="30" height="30">Jarvis Control</a>
+<span>© 2026 Jarvis. Speech recognition by Apple, on-device.</span></div></footer>

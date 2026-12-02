@@ -1,7 +1,0 @@
-# Local only: Python environment, downloaded models, and voice recordings (never in git).
-.venv/
-models/
-audio/
-__pycache__/
-# W5 raw per-item outputs (contain third-party transcripts); summaries are committed.
-results/raw/

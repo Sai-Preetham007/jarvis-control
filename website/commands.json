@@ -1,0 +1,380 @@
+{
+  "guide_version": "1.0",
+  "title": "Voice commands",
+  "intro": "Say “Hey Jarvis”, then say what you want. Jarvis opens apps, searches the web, plays your videos and music, controls the volume and more, and it answers only to your voice. Everything is processed on your Mac.",
+  "sections": [
+    {
+      "id": "start",
+      "title": "Get started in 3 steps",
+      "kind": "steps",
+      "items": [
+        "Allow the permissions when Jarvis asks: Microphone, Speech Recognition, Accessibility and, for clicking things you can see, Screen & System Audio Recording.",
+        "Turn on “Always listen for Hey Jarvis” in the Jarvis menu bar icon → Settings → Voice.",
+        "Record your voice (Settings → Voice → Set Up My Voice…) so Jarvis responds only to you. Then say: “Hey Jarvis, open Safari.”"
+      ],
+      "category": "Getting started"
+    },
+    {
+      "id": "ways",
+      "title": "Three ways to talk to Jarvis",
+      "kind": "table",
+      "cols": [
+        "You do this",
+        "Jarvis does this"
+      ],
+      "rows": [
+        [
+          "Say “Hey Jarvis” + a command",
+          "Runs the command, hands-free"
+        ],
+        [
+          "Hold ⇧ Shift + Right ⌥ Option and speak",
+          "Runs the command"
+        ],
+        [
+          "Hold Right ⌥ Option and speak",
+          "Dictation: types what you say wherever your cursor is"
+        ]
+      ],
+      "note": "Keep talking: after a command, Jarvis keeps listening for 2 minutes (you can change this in Settings), so you can give the next command without saying “Hey Jarvis” again. Each new command restarts the countdown.",
+      "category": "Getting started"
+    },
+    {
+      "id": "apps",
+      "title": "Apps",
+      "kind": "table",
+      "cols": [
+        "Say",
+        "What happens"
+      ],
+      "rows": [
+        [
+          "“Open Safari” · “Launch Notes” · “Start Spotify”",
+          "Opens the app"
+        ],
+        [
+          "“Open YouTube app”",
+          "Opens the app (web apps installed from your browser count too)"
+        ],
+        [
+          "“Switch to Brave” · “Go to Brave”",
+          "Brings the app to the front"
+        ],
+        [
+          "“Quit Safari”",
+          "Asks you to confirm, then quits"
+        ]
+      ],
+      "note": "Jarvis looks for apps on your Mac first. It only goes to a website if no app matches.",
+      "category": "Control your Mac"
+    },
+    {
+      "id": "browser",
+      "title": "Browser tabs and windows",
+      "kind": "table",
+      "cols": [
+        "Say",
+        "What happens"
+      ],
+      "rows": [
+        [
+          "“New tab” · “Open a new tab”",
+          "Opens a new tab in the browser in front"
+        ],
+        [
+          "“Close tab” · “Close this tab”",
+          "Closes the current tab (browsers only)"
+        ],
+        [
+          "“New window”",
+          "Opens a new window"
+        ]
+      ],
+      "note": "Works in Safari, Brave, Chrome, Firefox, Edge, Arc, Opera and Vivaldi.",
+      "category": "Web & media"
+    },
+    {
+      "id": "search",
+      "title": "Search and websites",
+      "kind": "table",
+      "cols": [
+        "Say",
+        "What happens"
+      ],
+      "rows": [
+        [
+          "“Search for best pizza near me”",
+          "Searches in a new tab"
+        ],
+        [
+          "“Find …” · “Look up …” · “Google …”",
+          "Same"
+        ],
+        [
+          "“Search YouTube for lo-fi music”",
+          "Searches the site you name"
+        ],
+        [
+          "“Open W3 Schools website”",
+          "Opens the site directly"
+        ],
+        [
+          "“Go to website Outlook” · “Visit Wikipedia”",
+          "Opens the site directly"
+        ]
+      ],
+      "category": "Web & media"
+    },
+    {
+      "id": "play",
+      "title": "Play videos you can see",
+      "kind": "table",
+      "cols": [
+        "Say",
+        "What happens"
+      ],
+      "rows": [
+        [
+          "“Play Dada Dhamaka” (a title on the screen)",
+          "Finds that title on screen and clicks it"
+        ],
+        [
+          "“Play video 2” · “Play the first video” · “Play the last video”",
+          "Plays that video on the page (YouTube)"
+        ],
+        [
+          "“Click Sign in”",
+          "Clicks that text on screen"
+        ]
+      ],
+      "note": "Jarvis reads your screen on your Mac to do this. It refuses to click risky words such as delete, buy, pay, send, confirm, install or subscribe.",
+      "category": "Web & media"
+    },
+    {
+      "id": "sound",
+      "title": "Music and sound",
+      "kind": "table",
+      "cols": [
+        "Say",
+        "What happens"
+      ],
+      "rows": [
+        [
+          "“Play music” · “Pause the music” · “Resume”",
+          "Play or pause whatever is playing"
+        ],
+        [
+          "“Next song” · “Previous song”",
+          "Skips tracks"
+        ],
+        [
+          "“Volume up” · “Volume down”",
+          "Changes the volume by 10"
+        ],
+        [
+          "“Reduce the sound a little bit” · “Make it louder”",
+          "Changes it by 5 or 10"
+        ],
+        [
+          "“Lower the volume by 20”",
+          "Changes it by exactly that much"
+        ],
+        [
+          "“Set the volume to 40” · “Reduce the volume to 30 percent”",
+          "Sets that level"
+        ],
+        [
+          "“Max volume” · “Half volume” · “Minimum volume”",
+          "100% · 50% · 0%"
+        ],
+        [
+          "“Mute” · “Unmute”",
+          "Mutes or unmutes the Mac"
+        ]
+      ],
+      "category": "Web & media"
+    },
+    {
+      "id": "folders",
+      "title": "Folders and typing",
+      "kind": "table",
+      "cols": [
+        "Say",
+        "What happens"
+      ],
+      "rows": [
+        [
+          "“Open Downloads” · “Open my Documents folder” · “Open Desktop”",
+          "Opens the folder"
+        ],
+        [
+          "“Type hello world”",
+          "Types those words at your cursor"
+        ]
+      ],
+      "note": "Jarvis types only when you say “type” (or use dictation). Anything else it doesn't understand is ignored.",
+      "category": "Control your Mac"
+    },
+    {
+      "id": "power",
+      "title": "Computer power (always asks first)",
+      "kind": "table",
+      "cols": [
+        "Say",
+        "What happens"
+      ],
+      "rows": [
+        [
+          "“Restart the computer”",
+          "Asks you to confirm"
+        ],
+        [
+          "“Shut down the computer”",
+          "Asks you to confirm"
+        ],
+        [
+          "“Log out”",
+          "Asks you to confirm"
+        ]
+      ],
+      "note": "These must be said exactly, and the confirmation window defaults to Cancel.",
+      "category": "Control your Mac"
+    },
+    {
+      "id": "chain",
+      "title": "Chain commands in one sentence",
+      "kind": "quotes",
+      "items": [
+        "“Hey Jarvis, go to Brave, open a new tab and search for Claude skills.”",
+        "“Go to Brave and play the second video.”"
+      ],
+      "note": "Jarvis runs the steps one after another. If any step is quit, restart or shut down, Jarvis refuses the whole sentence, so nothing risky is hidden in a chain.",
+      "category": "Smarter commands"
+    },
+    {
+      "id": "pause",
+      "title": "Pause Jarvis",
+      "kind": "table",
+      "cols": [
+        "Do this",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Double-tap Right ⌥ Option",
+          "Pauses, and again to resume"
+        ],
+        [
+          "Say “Hey Jarvis, pause” (also “stop listening”, “go to sleep”)",
+          "Pauses"
+        ],
+        [
+          "Control + Option + P, or the menu bar icon → Pause Listening",
+          "Pauses or resumes"
+        ]
+      ],
+      "note": "Watching a video call or using another voice tool? Pause Jarvis so it doesn't react. While paused, Jarvis doesn't listen for “Hey Jarvis”; holding the dictation key still works.",
+      "category": "Smarter commands"
+    },
+    {
+      "id": "safe",
+      "title": "Built to be safe",
+      "kind": "bullets",
+      "items": [
+        "Only your voice. Jarvis checks that it's you, for “Hey Jarvis” and for every follow-up command. Other voices (a video, a person nearby) are ignored.",
+        "Nothing is guessed. Jarvis acts only when your whole sentence is a command. “Don't open Safari”, “how do I restart my Mac” and ordinary conversation do nothing.",
+        "Anything serious asks first: quitting apps, restart, shut down, log out.",
+        "Private by design. Your voice and your screen are processed on your Mac and are never sent anywhere. The only online step is finding a website: when you say “open [site] website”, Jarvis looks up the site's address through a search.",
+        "Lower the music while you speak. After “Hey Jarvis”, Jarvis turns the sound down so it can hear you, then puts it back."
+      ],
+      "category": "Safety & help"
+    },
+    {
+      "id": "tips",
+      "title": "Tips for best results",
+      "kind": "bullets",
+      "items": [
+        "Speak at normal volume, about an arm's length from the Mac. Earphones with a mic work best if music is loud.",
+        "Short, clear commands work best: “Play video 2” is easier to recognise than a long sentence.",
+        "Record your voice again (Settings → Voice → Record Again…) if Jarvis ignores you too often.",
+        "Say the title for anything on screen. Positions work only for videos (“video 2”)."
+      ],
+      "category": "Safety & help"
+    },
+    {
+      "id": "settings",
+      "title": "Settings you can change",
+      "kind": "bullets",
+      "items": [
+        "Always listen for “Hey Jarvis”: on or off",
+        "“Hey Jarvis” runs commands (instead of typing)",
+        "Keep listening after a command: off, 30 seconds, 1 minute, 2 minutes or 5 minutes",
+        "Lower the music while I give a command",
+        "Respond only to my voice, and how strict it is",
+        "Hold-to-talk key"
+      ],
+      "category": "Safety & help"
+    },
+    {
+      "id": "limits",
+      "title": "What Jarvis can't do yet",
+      "kind": "bullets",
+      "items": [
+        "It works on Mac only for now. Windows, Linux and phones are planned separately.",
+        "It can't click a position on a screen it can't read (for example “the third button”).",
+        "It can't control apps' inner menus (for example “export as PDF”).",
+        "Cancelling the Mac's own sound out of the microphone is still experimental, so use earphones or lower the music when it's loud."
+      ],
+      "category": "Safety & help"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Getting started",
+      "blurb": "Set up in a minute and learn the three ways to talk to Jarvis."
+    },
+    {
+      "name": "Control your Mac",
+      "blurb": "Open and quit apps, open folders, type, restart or shut down."
+    },
+    {
+      "name": "Web & media",
+      "blurb": "Tabs, searches, websites, videos, music and volume."
+    },
+    {
+      "name": "Smarter commands",
+      "blurb": "Chain commands in one sentence, and pause Jarvis when you need quiet."
+    },
+    {
+      "name": "Safety & help",
+      "blurb": "How Jarvis keeps you safe, tips, settings and current limits."
+    }
+  ],
+  "whats_new": [
+    {
+      "date": "Dec 2026",
+      "text": "Play a video by its title or its number: “play video 2”",
+      "section": "play"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "Music and volume in everyday words, plus mute and unmute",
+      "section": "sound"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "Pause Jarvis with a double-tap of Right ⌥ or with your voice",
+      "section": "pause"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "Chain several commands in one sentence",
+      "section": "chain"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "Open apps by name, including web apps installed from your browser",
+      "section": "apps"
+    }
+  ]
+}
