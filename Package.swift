@@ -2,21 +2,24 @@
 import PackageDescription
 
 let package = Package(
-    name: "Jarvis",
+    name: "JarvisControl",
     platforms: [.macOS("26.0")],
     products: [
         .executable(name: "Jarvis", targets: ["Jarvis"]),
     ],
+    dependencies: [
+        .package(url: "https://github.com/Sai-Preetham007/jarvis-dictate.git", from: "1.3.0"),
+    ],
     targets: [
-        // Pure logic (text diffing, transcript assembly, hotkey gesture, wake/stop
-        // phrases, voice matching): unit checked by `make test`.
-        .target(name: "JarvisCore"),
+        // Control's own pure logic (command-mode rule, follow-up window, settings keys).
+        .target(name: "ControlLogic",
+                dependencies: [.product(name: "JarvisCore", package: "jarvis-dictate")]),
         // sherpa-onnx C API (on-device speaker verification). Run `make voiceid` first.
         .systemLibrary(name: "CSherpaOnnx", path: "Sources/CSherpaOnnx"),
         // The menu-bar app: audio, speech, hotkey, typing, UI.
         .executableTarget(
             name: "Jarvis",
-            dependencies: ["JarvisCore", "CSherpaOnnx"],
+            dependencies: [.product(name: "JarvisCore", package: "jarvis-dictate"), "CSherpaOnnx"],
             linkerSettings: [
                 .linkedFramework("Speech"),
                 .linkedFramework("AVFoundation"),
@@ -29,9 +32,10 @@ let package = Package(
                 ]),
             ]
         ),
-        // Unit checks for JarvisCore as a plain executable (`make test`), so they run
-        // with just the Command Line Tools: no Xcode or test-framework macros needed.
-        .executableTarget(name: "JarvisCoreChecks", dependencies: ["JarvisCore"]),
+        // Unit checks for ControlLogic as a plain executable, so they run with just
+        // the Command Line Tools: no Xcode or test-framework macros needed.
+        .executableTarget(name: "JarvisControlChecks",
+                          dependencies: ["ControlLogic", .product(name: "JarvisCore", package: "jarvis-dictate")]),
     ],
     swiftLanguageModes: [.v5]
 )

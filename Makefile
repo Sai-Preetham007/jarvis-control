@@ -94,7 +94,7 @@ dmg: app
 	@shasum -a 256 build/Jarvis.dmg
 
 test:
-	swift run JarvisCoreChecks
+	swift run JarvisControlChecks
 
 run: app
 	-pkill -x Jarvis
