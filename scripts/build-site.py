@@ -19,15 +19,13 @@ DOCS = ROOT / "docs"
 SITE_URL = "https://sai-preetham007.github.io/jarvis-control/"
 
 FONTS = [  # (family, weight, file)
-    ("Familjen Grotesk", 600, "familjen-grotesk-600.woff2"),
-    ("Familjen Grotesk", 700, "familjen-grotesk-700.woff2"),
     ("Instrument Sans", 400, "instrument-sans-400.woff2"),
     ("Instrument Sans", 500, "instrument-sans-500.woff2"),
     ("Instrument Sans", 600, "instrument-sans-600.woff2"),
     ("IBM Plex Mono", 400, "ibm-plex-mono-400.woff2"),
     ("IBM Plex Mono", 500, "ibm-plex-mono-500.woff2"),
 ]
-PRELOAD = ["instrument-sans-400.woff2", "familjen-grotesk-700.woff2"]  # hero text
+PRELOAD = ["instrument-sans-400.woff2", "instrument-sans-500.woff2"]  # hero text
 
 
 def font_css(src_for):
@@ -43,50 +41,67 @@ def esc(t):
 
 
 COMMANDS_CSS = """<style>
-.doc-hero { padding-block: clamp(6.5rem, 11vw, 9rem) 1rem; }
-.doc-hero h1 { font-size: var(--step-3); }
-.doc-hero .lede { margin-top: 1rem; }
-.doc-meta { margin-top: .8rem; font: 500 0.78rem/1 var(--mono); letter-spacing: 0.08em; color: var(--muted); }
-.doc-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: 1.5rem clamp(4rem, 8vw, 7rem); align-items: start; }
-.doc-side { position: sticky; top: 5.5rem; max-height: calc(100vh - 7rem); overflow: auto; padding-right: .5rem; }
-.doc-search { width: 100%; padding: .7rem .9rem; border-radius: 12px; border: 1px solid var(--edge); background: rgba(255,255,255,.06); color: var(--ink); font: inherit; margin-bottom: 1rem; }
-.doc-search::placeholder { color: var(--muted); }
-.doc-side h4 { margin: 1.1rem 0 .35rem; font: 500 .72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--lilac); }
-.doc-side a { display: block; text-decoration: none; padding: .45rem .7rem; border-radius: 10px; color: var(--muted); font-size: .95rem; }
-.doc-side a:hover { color: var(--ink); background: rgba(255,255,255,.05); }
-.doc-side a.on { color: var(--ink); background: rgba(182,143,246,.16); box-shadow: inset 2px 0 0 var(--lilac); }
-.doc-main h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 1.1rem; }
+/* Voice commands guide: a reference document, so the craft is information design.
+   Quiet sidebar, sentence-case group labels, hairline tables, spoken phrases in quotation marks.
+   Uses the tokens from website/page.html. Design pass with unslop by @heydamir (CC BY 4.0) */
+.doc-hero { padding-block: var(--space-12) var(--space-8); }
+@media (min-width: 768px) { .doc-hero { padding-block: var(--space-16) var(--space-10); } }
+.doc-hero h1 { margin-top: var(--space-3); font-size: clamp(2.25rem, 1.75rem + 1.6vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; }
+.doc-hero .lede { margin-top: var(--space-4); }
+.doc-hero .meta { margin-top: var(--space-4); }
+.doc-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-12); padding-block: var(--space-4) var(--space-16); align-items: start; }
+.doc-side { position: sticky; top: calc(var(--nav-h) + var(--space-6)); max-height: calc(100vh - var(--nav-h) - var(--space-12)); overflow: auto; padding: 2px var(--space-2) 2px 2px; }
+.doc-search { display: block; width: 100%; height: 36px; padding: 0 var(--space-3); margin-bottom: var(--space-3); border-radius: 8px; border: 1px solid var(--hairline-strong); background: var(--card); color: var(--text);
+  font: 400 0.875rem/1 var(--font); transition: border-color var(--dur-fast) var(--ease); }
+.doc-search::placeholder { color: var(--text-3); }
+.doc-search:hover { border-color: var(--text-3); }
+.doc-side h4 { margin: var(--space-6) 0 var(--space-2); padding-inline: var(--space-3); font: 500 0.8125rem/1.25rem var(--font); color: var(--text-3); }
+.doc-side a { display: flex; align-items: center; min-height: 32px; padding: 6px var(--space-3); border-radius: 8px; border: 1px solid transparent; color: var(--text-2);
+  font-size: 0.875rem; line-height: 1.25rem; text-decoration: none; transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+.doc-side a + a { margin-top: 2px; }
+.doc-side a:hover { color: var(--text); background: var(--raised); }
+.doc-side a.on { color: var(--text); background: var(--raised); border-color: var(--hairline-strong); box-shadow: var(--highlight); }
+.doc-main h2 { font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.75rem); line-height: 1.2; margin-bottom: var(--space-5); }
 .doc-sec[hidden], #home[hidden], .doc-main [hidden] { display: none !important; }
-.doc-card { background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--shine); border-radius: 18px; padding: clamp(1rem, 2.4vw, 1.6rem); }
-.doc-card table { width: 100%; border-collapse: collapse; }
-.doc-card th { text-align: left; font: 500 0.72rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--lilac); padding: .4rem .8rem .8rem 0; }
-.doc-card td { padding: .75rem .8rem .75rem 0; border-top: 1px solid var(--line); vertical-align: top; }
-.doc-card td:first-child { color: var(--ink); font-weight: 500; width: 52%; }
-.doc-card td:last-child { color: var(--muted); }
-.doc-note { margin-top: 1rem; color: var(--muted); font-size: .98rem; max-width: 72ch; }
-.doc-list { margin: 0; padding-left: 1.2rem; display: grid; gap: .7rem; }
-.doc-list li::marker { color: var(--lilac); }
-.doc-quote { margin: 0 0 .8rem; padding: .9rem 1.1rem; border-left: 3px solid var(--lilac); background: rgba(255,255,255,.04); border-radius: 0 12px 12px 0; font-size: 1.05rem; }
-.doc-sec + .doc-sec { margin-top: 2.5rem; }
-.news { display: grid; gap: .6rem; margin-bottom: 2rem; }
-.news a { display: flex; gap: .8rem; align-items: baseline; text-decoration: none; padding: .8rem 1rem; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--edge); }
-.news a:hover { border-color: var(--lilac); }
-.news b { font: 500 .72rem/1 var(--mono); letter-spacing: .1em; color: var(--lilac); white-space: nowrap; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
-.tiles a { text-decoration: none; }
-.tiles .doc-card h3 { margin-bottom: .4rem; }
-.tiles .doc-card p { color: var(--muted); font-size: .95rem; }
-.tiles .doc-card:hover { border-color: var(--lilac); }
-.doc-empty { color: var(--muted); padding: 1rem 0; }
+.doc-card { background: var(--card); border: 1px solid var(--hairline); border-radius: var(--radius-card); padding: var(--space-6); }
+.doc-card:has(table) { padding: var(--space-1) var(--space-6) var(--space-2); }
+.doc-card table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.5rem; }
+.doc-card th { text-align: left; font: 500 0.8125rem/1.25rem var(--font); color: var(--text-2); padding: var(--space-4) var(--space-4) var(--space-3) 0; }
+.doc-card td { padding: var(--space-3) var(--space-4) var(--space-3) 0; border-top: 1px solid var(--hairline); vertical-align: top; }
+.doc-card td:first-child { color: var(--text); width: 52%; }
+.doc-card td:last-child, .doc-card th:last-child { color: var(--text-2); padding-right: 0; }
+.doc-card .keycap { font-size: 0.8125rem; }
+.doc-note { margin-top: var(--space-4); color: var(--text-2); font-size: 0.9375rem; max-width: 72ch; }
+.doc-list { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-3); color: var(--text); }
+.doc-list li { padding-left: var(--space-1); }
+.doc-list li::marker { color: var(--text-3); font-family: var(--mono); font-size: 0.875rem; }
+.doc-quote { margin: 0 0 var(--space-3); padding: var(--space-4) var(--space-5); background: var(--card); border: 1px solid var(--hairline); border-radius: 12px; font-size: 1.0625rem; line-height: 1.6; }
+.doc-sec + .doc-sec { margin-top: var(--space-12); }
+.news { margin-bottom: var(--space-12); background: var(--card); border: 1px solid var(--hairline); border-radius: var(--radius-card); overflow: hidden; }
+.news a { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: var(--space-4); padding: var(--space-3) var(--space-6); text-decoration: none; font-size: 0.9375rem; line-height: 1.5rem;
+  transition: background-color var(--dur-fast) var(--ease); }
+.news a + a { border-top: 1px solid var(--hairline); }
+.news a:hover { background: var(--raised); }
+.news-date { font: 400 0.8125rem/1.5rem var(--mono); color: var(--text-2); white-space: nowrap; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-4); }
+.tiles a { display: grid; text-decoration: none; }
+.tiles .doc-card { padding: var(--space-5) var(--space-6); transition: border-color var(--dur-fast) var(--ease); }
+.tiles .doc-card h3 { margin-bottom: var(--space-1); }
+.tiles .doc-card p { color: var(--text-2); font-size: 0.9375rem; }
+.tiles a:hover .doc-card { border-color: var(--hairline-strong); }
+.doc-empty { color: var(--text-2); padding: var(--space-4) 0; }
 @media (max-width: 900px) {
-  .doc-layout { grid-template-columns: 1fr; }
-  .doc-side { position: static; max-height: none; }
+  .doc-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+  .doc-side { position: static; max-height: none; padding: 0; }
 }
 @media (max-width: 720px) {
+  .doc-card:has(table) { padding: var(--space-1) var(--space-5); }
   .doc-card thead { display: none; }
   .doc-card tr, .doc-card td { display: block; width: 100% !important; }
-  .doc-card td { padding: .2rem 0; border: 0; }
-  .doc-card tr { padding: .75rem 0; border-top: 1px solid var(--line); }
+  .doc-card td { padding: 2px 0; border: 0; }
+  .doc-card tr { padding: var(--space-3) 0; }
+  .doc-card tr + tr { border-top: 1px solid var(--hairline); }
+  .news a { padding-inline: var(--space-5); }
 }
 </style>"""
 
@@ -97,18 +112,18 @@ COMMANDS_JS = """<script>
   var links = [].slice.call(document.querySelectorAll(".doc-side a[data-sec]"));
   var box = document.getElementById("docSearch");
   var empty = document.getElementById("docEmpty");
-  function show(id) {
+  function show(id, scroll) {
     var found = secs.some(function (s) { return s.id === id; });
     secs.forEach(function (s) { s.hidden = !(found && s.id === id); });
     home.hidden = found;
     links.forEach(function (a) { a.classList.toggle("on", a.dataset.sec === (found ? id : "home")); });
     empty.hidden = true;
-    window.scrollTo({ top: document.querySelector(".doc-layout").offsetTop - 80 });
+    if (scroll) window.scrollTo({ top: document.querySelector(".doc-layout").offsetTop - 72 });
   }
-  function route() { show(decodeURIComponent(location.hash.slice(1))); }
+  function route(scroll) { show(decodeURIComponent(location.hash.slice(1)), scroll); }
   function search() {
     var q = box.value.trim().toLowerCase();
-    if (!q) { route(); return; }
+    if (!q) { route(false); return; }
     home.hidden = true;
     var any = false;
     secs.forEach(function (s) {
@@ -125,12 +140,32 @@ COMMANDS_JS = """<script>
     links.forEach(function (a) { a.classList.remove("on"); });
     empty.hidden = any;
   }
-  window.addEventListener("hashchange", function () { box.value = ""; secs.forEach(function (s) { [].forEach.call(s.querySelectorAll("[hidden]"), function (r) { r.hidden = false; }); }); route(); });
+  window.addEventListener("hashchange", function () { box.value = ""; secs.forEach(function (s) { [].forEach.call(s.querySelectorAll("[hidden]"), function (r) { r.hidden = false; }); }); route(true); });
   box.addEventListener("input", search);
   [].forEach.call(document.querySelectorAll("[data-nojs]"), function (e) { e.remove(); });
-  route();
+  route(!!location.hash);
 })();
 </script>"""
+
+
+def keycap(label, glyph="", hidden=""):
+    g = f'<span class="key-glyph">{glyph}</span>' if glyph else ""
+    h = f'<span class="vh">{hidden}</span>' if hidden else ""
+    return f'<kbd class="keycap">{label}{g}{h}</kbd>'
+
+
+KEYS = [  # (text in commands.json, keycaps) — the visible text stays the same for search
+    ("⇧ Shift + Right ⌥ Option", '<kbd class="keycap"><span class="key-glyph">⇧</span> Shift</kbd> + ' + keycap("Right ", "⌥", " Option")),
+    ("Right ⌥ Option", keycap("Right ", "⌥", " Option")),
+    ("Control + Option + P", " + ".join(keycap(k) for k in ("Control", "Option", "P"))),
+]
+
+
+def keys(html):
+    """The signature keycap where the guide talks about holding a key."""
+    for text, caps in KEYS:
+        html = html.replace(text, caps)
+    return html
 
 
 def render_section(sec):
@@ -140,12 +175,12 @@ def render_section(sec):
         out.append('<div class="doc-card"><table><thead><tr>'
                    + "".join(f"<th>{esc(c)}</th>" for c in sec["cols"]) + "</tr></thead><tbody>")
         for row in sec["rows"]:
-            out.append("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in row) + "</tr>")
+            out.append("<tr>" + "".join(f"<td>{keys(esc(c))}</td>" for c in row) + "</tr>")
         out.append("</tbody></table></div>")
     elif kind in ("steps", "bullets"):
         tag = "ol" if kind == "steps" else "ul"
         out.append(f'<div class="doc-card"><{tag} class="doc-list">'
-                   + "".join(f"<li>{esc(i)}</li>" for i in sec["items"]) + f"</{tag}></div>")
+                   + "".join(f"<li>{keys(esc(i))}</li>" for i in sec["items"]) + f"</{tag}></div>")
     elif kind == "quotes":
         out.append("".join(f'<p class="doc-quote">{esc(i)}</p>' for i in sec["items"]))
     if sec.get("note"):
@@ -170,7 +205,8 @@ def shell(head_part, title, desc, path, body, root):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="{esc(desc)}">
-<meta name="theme-color" content="#0E0D24">
+<meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -197,28 +233,27 @@ def write_commands_page(head_part, dictate_page):
     secs = data["sections"]
     by_cat = {c["name"]: [s for s in secs if s["category"] == c["name"]] for c in cats}
     titles = {s["id"]: s["title"] for s in secs}
-    side = ['<input id="docSearch" class="doc-search" type="search" placeholder="Search commands…" aria-label="Search commands">',
+    side = ['<input id="docSearch" class="doc-search" type="search" placeholder="Search commands" aria-label="Search commands">',
             '<a href="#" data-sec="home" class="on">Home</a>']
     for c in cats:
         side.append(f'<h4>{esc(c["name"])}</h4>')
         side += [f'<a href="#{s["id"]}" data-sec="{s["id"]}">{esc(s["title"])}</a>' for s in by_cat[c["name"]]]
-    news = "".join(f'<a href="#{n["section"]}"><b>{esc(n["date"].upper())}</b><span>{esc(n["text"])}</span></a>'
+    news = "".join(f'<a href="#{n["section"]}"><span class="news-date">{esc(n["date"])}</span><span>{esc(n["text"])}</span></a>'
                    for n in data.get("whats_new", []))
     tiles = "".join(
         f'<a href="#{by_cat[c["name"]][0]["id"]}"><div class="doc-card"><h3>{esc(c["name"])}</h3><p>{esc(c["blurb"])}</p></div></a>'
         for c in cats if by_cat[c["name"]])
     home = (f'<div id="home"><h2>What\'s new</h2><div class="news">{news}</div><h2>Browse by topic</h2><div class="tiles">{tiles}</div></div>')
     body = f"""<nav class="nav" aria-label="Main"><div class="wrap">
-<a class="brand" href="index.html"><img src="img/icon-64.png" alt="" width="30" height="30">Jarvis Control</a>
-<div class="nav-links"><a href="{dictate_page}">Jarvis Dictate</a><a href="index.html">Overview</a><a href="commands.html">Voice commands</a><a href="index.html#faq">FAQ</a></div>
-<a class="btn btn-primary" href="index.html#download">Download</a></div></nav>
-<div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="dots"></i></div>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Jarvis Control</a>
+<div class="nav-links"><a href="{dictate_page}">Jarvis Dictate</a><a href="index.html">Overview</a><a href="commands.html" aria-current="page">Voice commands</a><a href="index.html#faq">FAQ</a></div>
+<a class="btn btn-secondary btn-sm" href="index.html#download">Download</a></div></nav>
 <main>
 <header class="doc-hero"><div class="wrap">
-<span class="eyebrow">Guide</span>
+<p class="section-label">Guide</p>
 <h1>{esc(data['title'])}</h1>
 <p class="lede">{esc(data['intro'])}</p>
-<p class="doc-meta">GUIDE VERSION {esc(data['guide_version'])} · JARVIS CONTROL</p>
+<p class="meta">Guide version {esc(data['guide_version'])} · Jarvis Control</p>
 </div></header>
 <div class="wrap doc-layout">
 <aside class="doc-side" aria-label="Topics">{"".join(side)}</aside>
@@ -228,7 +263,7 @@ def write_commands_page(head_part, dictate_page):
 <p class="doc-empty" id="docEmpty" hidden>No commands match your search.</p>
 </div></div>
 </main>
-<footer><div class="wrap"><a class="brand" href="index.html"><img src="img/icon-64.png" alt="" width="30" height="30">Jarvis Control</a>
+<footer><div class="wrap"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Jarvis Control</a>
 <span>© 2026 Jarvis. Speech recognition by Apple, on-device.</span></div></footer>
 {COMMANDS_JS}"""
     desc = "Everything you can say to Jarvis Control on your Mac: open apps, search, play videos and music, control the volume and more."
@@ -238,7 +273,8 @@ def write_commands_page(head_part, dictate_page):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#0E0D24">
+<meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="{SITE_URL}commands.html">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <style>html{{-webkit-text-size-adjust:100%}} body{{margin:0}} [hidden]{{display:none!important}}</style>
@@ -286,7 +322,7 @@ def main():
     # --- Jarvis Control: docs/index.html (voice control of the Mac) --------------------
     control = fill((SRC / "control.html").read_text(), apps)
     (DOCS / "index.html").write_text(shell(
-        head_part, "Jarvis Control for Mac: Say it. Your Mac does it.",
+        head_part, "Jarvis Control for Mac: say it, and your Mac does it",
         "Voice control for Mac. Open apps, search, play music and video, and set the volume by voice. "
         "Private, offline, and it answers only to your voice.", "", control, ""))
 
