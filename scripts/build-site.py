@@ -28,6 +28,26 @@ FONTS = [  # (family, weight, file)
 PRELOAD = ["instrument-sans-400.woff2", "instrument-sans-500.woff2"]  # hero text
 
 
+NAV_JS = """<script>
+// Mobile menu (.nav-toggle in the stylesheet): copies the nav links and the download button into a
+// panel under the bar. It closes on a link tap, on Escape and on a second tap of the button.
+(function () {
+  var nav = document.querySelector(".nav"), btn = nav && nav.querySelector(".nav-toggle");
+  if (!btn) return;
+  var panel = document.createElement("div"), inner = document.createElement("div");
+  panel.className = "nav-panel"; panel.id = "nav-panel"; panel.hidden = true; inner.className = "wrap";
+  nav.querySelectorAll(".nav-links a, .wrap > .btn").forEach(function (a) { inner.appendChild(a.cloneNode(true)); });
+  panel.appendChild(inner); nav.appendChild(panel);
+  function set(open) { btn.setAttribute("aria-expanded", String(open)); panel.hidden = !open; }
+  btn.hidden = false;
+  btn.addEventListener("click", function () { set(btn.getAttribute("aria-expanded") !== "true"); });
+  panel.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
+  window.matchMedia("(min-width: 901px)").addEventListener("change", function (e) { if (e.matches) set(false); });
+})();
+</script>"""
+
+
 def font_css(src_for):
     return "\n".join(
         f'@font-face {{ font-family: "{fam}"; font-style: normal; font-weight: {w}; '
@@ -222,6 +242,7 @@ def shell(head_part, title, desc, path, body, root):
 {head}</head>
 <body>
 {body}
+{NAV_JS}
 </body>
 </html>
 """, root)
@@ -248,7 +269,8 @@ def write_commands_page(head_part, dictate_page):
     body = f"""<nav class="nav" aria-label="Main"><div class="wrap">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Jarvis Control</a>
 <div class="nav-links"><a href="{dictate_page}">Jarvis Dictate</a><a href="index.html">Overview</a><a href="commands.html" aria-current="page">Voice commands</a><a href="index.html#faq">FAQ</a></div>
-<a class="btn btn-secondary btn-sm" href="index.html#download">Download</a></div></nav>
+<a class="btn btn-secondary btn-sm" href="index.html#download">Download</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="ico-open" d="M4 7h16M4 12h16M4 17h16"/><path class="ico-close" d="m6 6 12 12M18 6 6 18"/></svg></button></div></nav>
 <main>
 <header class="doc-hero"><div class="wrap">
 <p class="section-label">Guide</p>
@@ -266,7 +288,8 @@ def write_commands_page(head_part, dictate_page):
 </main>
 <footer><div class="wrap"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Jarvis Control</a>
 <span>© 2026 Jarvis. Speech recognition by Apple, on-device.</span></div></footer>
-{COMMANDS_JS}"""
+{COMMANDS_JS}
+{NAV_JS}"""
     desc = "Everything you can say to Jarvis Control on your Mac: open apps, search, play videos and music, control the volume and more."
     doc = f"""<!doctype html>
 <html lang="en">
