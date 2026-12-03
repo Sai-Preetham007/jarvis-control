@@ -324,6 +324,7 @@ def fill(text, apps):
             "PAGE": a.get("page", ""),
         }.items():
             text = text.replace("{{" + f"{K}_{ph}" + "}}", val)
+    text = text.replace("{{HOME_URL}}", apps["home"])
     assert "{{" not in text, "unfilled placeholder"
     return text
 
