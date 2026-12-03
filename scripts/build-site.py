@@ -46,16 +46,17 @@ COMMANDS_CSS = """<style>
    Uses the tokens from website/page.html. Design pass with unslop by @heydamir (CC BY 4.0) */
 .doc-hero { padding-block: var(--space-12) var(--space-8); }
 @media (min-width: 768px) { .doc-hero { padding-block: var(--space-16) var(--space-10); } }
-.doc-hero h1 { margin-top: var(--space-3); font-size: clamp(2.25rem, 1.75rem + 1.6vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; }
+.doc-hero h1 { margin-top: var(--space-3); font-size: clamp(2.5rem, 2rem + 1.6vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; }
 .doc-hero .lede { margin-top: var(--space-4); }
 .doc-hero .meta { margin-top: var(--space-4); }
 .doc-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-12); padding-block: var(--space-4) var(--space-16); align-items: start; }
-.doc-side { position: sticky; top: calc(var(--nav-h) + var(--space-6)); max-height: calc(100vh - var(--nav-h) - var(--space-12)); overflow: auto; padding: 2px var(--space-2) 2px 2px; }
+.doc-side { position: sticky; top: calc(var(--nav-h) + var(--space-6)); max-height: calc(100vh - var(--nav-h) - var(--space-12)); overflow: auto; padding-right: var(--space-2); }
+.doc-side :focus-visible { outline-offset: -2px; }
 .doc-search { display: block; width: 100%; height: 36px; padding: 0 var(--space-3); margin-bottom: var(--space-3); border-radius: 8px; border: 1px solid var(--hairline-strong); background: var(--card); color: var(--text);
   font: 400 0.875rem/1 var(--font); transition: border-color var(--dur-fast) var(--ease); }
 .doc-search::placeholder { color: var(--text-3); }
 .doc-search:hover { border-color: var(--text-3); }
-.doc-side h4 { margin: var(--space-6) 0 var(--space-2); padding-inline: var(--space-3); font: 500 0.8125rem/1.25rem var(--font); color: var(--text-3); }
+.doc-side h4 { margin: var(--space-6) 0 var(--space-2); padding-inline: var(--space-3); font: 500 0.8125rem/1.25rem var(--font); color: var(--text-2); }
 .doc-side a { display: flex; align-items: center; min-height: 32px; padding: 6px var(--space-3); border-radius: 8px; border: 1px solid transparent; color: var(--text-2);
   font-size: 0.875rem; line-height: 1.25rem; text-decoration: none; transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
 .doc-side a + a { margin-top: 2px; }
