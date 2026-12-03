@@ -248,7 +248,7 @@ def shell(head_part, title, desc, path, body, root):
 """, root)
 
 
-def write_commands_page(head_part, dictate_page):
+def write_commands_page(head_part, dictate_page, home_url):
     data = json.loads((SRC / "commands.json").read_text())
     head = re.sub(r"<title>.*?</title>", lambda m: f"<title>{esc(data['title'])} · Jarvis Control</title>", head_part, count=1)
     cats = data["categories"]
@@ -268,7 +268,7 @@ def write_commands_page(head_part, dictate_page):
     home = (f'<div id="home"><h2>What\'s new</h2><div class="news">{news}</div><h2>Browse by topic</h2><div class="tiles">{tiles}</div></div>')
     body = f"""<nav class="nav" aria-label="Main"><div class="wrap">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Jarvis Control</a>
-<div class="nav-links"><a href="{dictate_page}">Jarvis Dictate</a><a href="index.html">Overview</a><a href="commands.html" aria-current="page">Voice commands</a><a href="index.html#faq">FAQ</a></div>
+<div class="nav-links"><a href="{home_url}">All apps</a><a href="{dictate_page}">Jarvis Dictate</a><a href="index.html">Overview</a><a href="commands.html" aria-current="page">Voice commands</a><a href="index.html#faq">FAQ</a></div>
 <a class="btn btn-secondary btn-sm" href="index.html#download">Download</a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="ico-open" d="M4 7h16M4 12h16M4 17h16"/><path class="ico-close" d="m6 6 12 12M18 6 6 18"/></svg></button></div></nav>
 <main>
@@ -359,7 +359,7 @@ def main():
     print(f"docs/: {len(list(DOCS.rglob('*.*')))} files, {total / 1024:.0f} KB")
 
     # --- Voice commands page (docs/commands.html), from website/commands.json ----------
-    write_commands_page(head_part, apps["dictate"]["page"])
+    write_commands_page(head_part, apps["dictate"]["page"], apps["home"])
 
 
 if __name__ == "__main__":
