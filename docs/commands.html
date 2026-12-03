@@ -367,6 +367,26 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Demo colour: toned app tints, the accent on live values, a toned red only for the destructive choice */
+.cd-dock li:nth-child(1) .cd-tile { --tint: #5b9bf0; } .cd-dock li:nth-child(2) .cd-tile { --tint: #4cb8e8; }
+.cd-dock li:nth-child(3) .cd-tile { --tint: #3fc17a; } .cd-dock li:nth-child(4) .cd-tile { --tint: #f0c24f; }
+.cd-dock .cd-tile { color: var(--tint); background: color-mix(in srgb, var(--tint) 16%, var(--raised)); border-color: color-mix(in srgb, var(--tint) 32%, transparent); }
+.cd-dock .on .cd-tile { background: color-mix(in srgb, var(--tint) 26%, var(--raised)); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.cd-dock .on .cd-tile::after { background: var(--accent); }
+.cd-slider i { background: var(--accent); }
+.cd-slider b { background: var(--accent); border-color: var(--accent); }
+.cd-figure { color: var(--accent-text); }
+.cd-meter b { background: color-mix(in srgb, var(--accent) 45%, var(--text-3)); }
+.cd-meter b:nth-child(2), .cd-meter b:nth-child(3), .cd-meter b:nth-child(5) { background: var(--accent); }
+.cd-playing { color: var(--text); }
+.cd-art { width: 28px; height: 28px; border-radius: 6px; flex: none; overflow: hidden; display: block; }
+.cd-art svg { display: block; width: 100%; height: 100%; }
+.cd-ask-title::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--accent); vertical-align: 1px; }
+.cd-ask-buttons span:last-child { background: color-mix(in srgb, #e5484d 16%, var(--raised)); color: #ff8a8e; border: 1px solid color-mix(in srgb, #e5484d 34%, transparent); }
+.cd-ask-buttons .default { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.cd-ask-hint b { color: var(--accent-text); font-weight: 500; }
+@media (prefers-color-scheme: light) { .cd-ask-buttons span:last-child { color: #b42318; } }
 </style>
 <style>
 /* Voice commands guide: a reference document, so the craft is information design.
