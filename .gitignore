@@ -9,3 +9,4 @@ DerivedData/
 *.p12
 *.pem
 vendor/
+.vscode/
