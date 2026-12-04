@@ -9,7 +9,7 @@ let package = Package(
     ],
     dependencies: [
         // The dictation engine (listening, speech, wake word, voice ID, hotkey, typing, overlay).
-        .package(url: "https://github.com/Sai-Preetham007/jarvis-dictate.git", from: "1.3.0"),
+        .package(url: "https://github.com/Sai-Preetham007/jarvis-dictate.git", from: "1.4.0"),
     ],
     targets: [
         // Control's own pure logic (command-mode rule, follow-up window, settings keys).
